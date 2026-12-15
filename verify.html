@@ -176,24 +176,30 @@ function renderMessage(type, title, detail) {
 }
 
 function renderCertificate(data) {
-  const active = String(data.status || 'Active').trim().toLowerCase() === 'active';
+  const status = String(data.status || '').trim().toLowerCase();
+  const active = ['valid', 'active', 'সক্রিয়', 'সক্রিয়'].includes(status);
   const type = active ? 'ok' : 'bad';
   const title = active
     ? 'সনদটি বৈধ — প্রতিষ্ঠানের রেকর্ডে পাওয়া গেছে'
-    : 'এই সনদটি বর্তমানে বাতিল (Revoked)';
+    : 'এই সনদটি বর্তমানে বাতিল বা নিষ্ক্রিয়';
 
   const rows = [
     ['সনদ নম্বর', data.certificateId],
     ['শিক্ষার্থীর নাম', data.name],
+    ['পিতার নাম', data.fatherName],
+    ['রোল নম্বর', data.roll],
     ['কোর্সের নাম', data.course],
+    ['কোর্সের মেয়াদ', data.duration],
     ['ইস্যুর তারিখ', data.issueDate],
     ['গ্রেড / ফলাফল', data.grade],
-    ['সনদের অবস্থা', active ? 'সক্রিয় (Active)' : 'বাতিল (Revoked)']
+    ['সনদের অবস্থা', active ? 'বৈধ (Valid)' : (data.status || 'বাতিল')]
   ];
 
   let details = '';
   rows.forEach(([label, value]) => {
-    details += '<dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd>';
+    if (value !== undefined && value !== null && String(value).trim() !== '') {
+      details += '<dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd>';
+    }
   });
 
   $('out').innerHTML =
@@ -218,14 +224,25 @@ async function check(id) {
   renderMessage('', 'সনদ যাচাই হচ্ছে…', 'অনুগ্রহ করে অপেক্ষা করুন।');
 
   try {
-    const url = API_URL + '?id=' + encodeURIComponent(id) + '&t=' + Date.now();
+    const url = API_URL + '?action=verify&id=' + encodeURIComponent(id) + '&t=' + Date.now();
     const response = await fetch(url, { method:'GET', redirect:'follow', cache:'no-store' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
 
     const data = await response.json();
 
-    if (data && data.valid === true) {
-      renderCertificate(data);
+    if (data && data.success === true && data.verified === true && data.certificate) {
+      const c = data.certificate;
+      renderCertificate({
+        certificateId: c.certificateID,
+        name: c.studentName,
+        fatherName: c.fatherName,
+        roll: c.roll,
+        course: c.courseName,
+        duration: c.duration,
+        issueDate: c.issueDate,
+        grade: c.grade,
+        status: c.status
+      });
     } else {
       renderMessage('bad', 'সনদটি পাওয়া যায়নি', 'সনদ নম্বরটি ঠিক আছে কি না পরীক্ষা করুন। প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন: 01730-169444');
     }
