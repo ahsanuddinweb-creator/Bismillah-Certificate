@@ -159,145 +159,92 @@ footer{padding-top:22px}
 
 <script>
 /* Google Apps Script Web App URL */
-const API_URL =
-'https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
 
 const $ = id => document.getElementById(id);
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 }[c]));
 
-function showError(message) {
-  $('out').innerHTML = `
-    <div class="card bad">
-      <div class="banner">
-        <span class="ic">!</span>
-        ${esc(message)}
-      </div>
-      <p class="warn">
-        প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন:
-        01730-169444
-      </p>
-    </div>`;
+function renderMessage(type, title, detail) {
+  $('out').innerHTML =
+    '<div class="card ' + type + '">' +
+      '<div class="banner"><span class="ic">' + (type === 'ok' ? '✓' : '!') + '</span>' +
+        '<span>' + esc(title) + '</span></div>' +
+      (detail ? '<p class="warn">' + esc(detail) + '</p>' : '') +
+    '</div>';
+}
+
+function renderCertificate(data) {
+  const active = String(data.status || 'Active').trim().toLowerCase() === 'active';
+  const type = active ? 'ok' : 'bad';
+  const title = active
+    ? 'সনদটি বৈধ — প্রতিষ্ঠানের রেকর্ডে পাওয়া গেছে'
+    : 'এই সনদটি বর্তমানে বাতিল (Revoked)';
+
+  const rows = [
+    ['সনদ নম্বর', data.certificateId],
+    ['শিক্ষার্থীর নাম', data.name],
+    ['কোর্সের নাম', data.course],
+    ['ইস্যুর তারিখ', data.issueDate],
+    ['গ্রেড / ফলাফল', data.grade],
+    ['সনদের অবস্থা', active ? 'সক্রিয় (Active)' : 'বাতিল (Revoked)']
+  ];
+
+  let details = '';
+  rows.forEach(([label, value]) => {
+    details += '<dt>' + esc(label) + '</dt><dd>' + esc(value || '—') + '</dd>';
+  });
+
+  $('out').innerHTML =
+    '<div class="card ' + type + '">' +
+      '<div class="banner"><span class="ic">' + (active ? '✓' : '!') + '</span>' +
+        '<span>' + esc(title) + '</span></div>' +
+      '<p class="name">' + esc(data.name || 'শিক্ষার্থীর তথ্য') + '</p>' +
+      '<dl>' + details + '</dl>' +
+      '<p class="warn">ইস্যুকারী: BISMILLAH COMPUTER, গৈলা বাজার, আগৈলঝাড়া, বরিশাল।' +
+      ' এই তথ্য প্রতিষ্ঠানের সংরক্ষিত রেকর্ডের ভিত্তিতে দেখানো হয়েছে।</p>' +
+    '</div>';
 }
 
 async function check(id) {
   id = String(id || '').trim().toUpperCase();
-
   if (!id) {
     $('out').innerHTML = '';
     return;
   }
 
   $('verifyBtn').disabled = true;
-
-  $('out').innerHTML =
-    '<div class="card"><p class="sub">সনদ যাচাই হচ্ছে…</p></div>';
+  renderMessage('', 'সনদ যাচাই হচ্ছে…', 'অনুগ্রহ করে অপেক্ষা করুন।');
 
   try {
-    const url = API_URL +
-      '?action=verify&id=' + encodeURIComponent(id) +
-      '&t=' + Date.now();
-
-    const response = await fetch(url, {
-      method:'GET',
-      redirect:'follow',
-      cache:'no-store'
-    });
-
-    if (!response.ok) {
-      throw new Error('Server connection failed');
-    }
+    const url = API_URL + '?id=' + encodeURIComponent(id) + '&t=' + Date.now();
+    const response = await fetch(url, { method:'GET', redirect:'follow', cache:'no-store' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
 
     const data = await response.json();
 
-    if (!data.success) {
-      throw new Error(data.message || 'যাচাই করা যায়নি।');
+    if (data && data.valid === true) {
+      renderCertificate(data);
+    } else {
+      renderMessage('bad', 'সনদটি পাওয়া যায়নি', 'সনদ নম্বরটি ঠিক আছে কি না পরীক্ষা করুন। প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন: 01730-169444');
     }
-
-    if (!data.verified || !data.certificate) {
-      showError('এই নম্বরে কোনো বৈধ সনদ পাওয়া যায়নি।');
-      return;
-    }
-
-    const s = data.certificate;
-
-    $('out').innerHTML = `
-      <div class="card ok">
-        <div class="banner">
-          <span class="ic">✓</span>
-          সনদটি বৈধ এবং রেকর্ডে পাওয়া গেছে
-        </div>
-
-        <p class="name">${esc(s.studentName)}</p>
-
-        <dl>
-          <dt>সনদ নম্বর</dt>
-          <dd>${esc(s.certificateID)}</dd>
-
-          <dt>পিতার নাম</dt>
-          <dd>${esc(s.fatherName || '—')}</dd>
-
-          <dt>রোল / রেজি.</dt>
-          <dd>${esc(s.roll || '—')}</dd>
-
-          <dt>কোর্স</dt>
-          <dd>${esc(s.courseName)}</dd>
-
-          <dt>সময়কাল</dt>
-          <dd>${esc(s.duration || '—')}</dd>
-
-          <dt>ফলাফল</dt>
-          <dd>${esc(s.grade || '—')}</dd>
-
-          <dt>ইস্যুর তারিখ</dt>
-          <dd>${esc(s.issueDate)}</dd>
-
-          <dt>অবস্থা</dt>
-          <dd>বৈধ (Valid)</dd>
-        </dl>
-
-        <p class="warn">
-          ইস্যুকারী: Bismillah Computer, গৈলা বাজার,
-          আগৈলঝাড়া, বরিশাল।
-          এটি প্রতিষ্ঠানের নিজস্ব প্রশিক্ষণ সনদ;
-          সরকারি বা বোর্ড-স্বীকৃত সনদ নয়।
-        </p>
-      </div>`;
-
   } catch (error) {
-    showError(
-      'সার্ভারের সঙ্গে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।'
-    );
-    console.error(error);
-
+    renderMessage('bad', 'যাচাই করা যাচ্ছে না', 'ইন্টারনেট সংযোগ পরীক্ষা করে কিছুক্ষণ পর আবার চেষ্টা করুন। প্রয়োজনে 01730-169444 নম্বরে যোগাযোগ করুন।');
+    console.error('Certificate verification error:', error);
   } finally {
     $('verifyBtn').disabled = false;
   }
 }
 
-$('f').addEventListener('submit', e => {
-  e.preventDefault();
-
+$('f').addEventListener('submit', event => {
+  event.preventDefault();
   const id = $('q').value.trim();
-
-  history.replaceState(
-    null,
-    '',
-    '?id=' + encodeURIComponent(id)
-  );
-
+  history.replaceState(null, '', id ? '?id=' + encodeURIComponent(id) : location.pathname);
   check(id);
 });
 
-const params = new URLSearchParams(location.search);
-const initialID = params.get('id');
-
+const initialID = new URLSearchParams(location.search).get('id');
 if (initialID) {
   $('q').value = initialID;
   check(initialID);
