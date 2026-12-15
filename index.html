@@ -110,7 +110,12 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 @media print{
   body{background:#fff}.app{display:block;padding:0;max-width:none}.panel{display:none}
   .stage{display:block;overflow:visible;height:auto!important}.scaler{transform:none!important;width:auto!important;height:auto!important}
-  .cert{box-shadow:none;page-break-after:avoid}
+  .cert,.cert2{box-shadow:none;page-break-after:avoid}
+  /* Hide hosting badges/widgets if a provider injects them into the page. */
+  [id*="netlify" i],[class*="netlify" i],[data-netlify],
+  iframe[src*="netlify" i],a[href*="netlify.com" i]{
+    display:none!important;visibility:hidden!important;
+  }
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
