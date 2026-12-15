@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সনদ যাচাই — Bismillah Computer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --teal:#0F766E;
+  --dark:#134E4A;
+  --ok:#15803d;
+  --bad:#b91c1c;
+  --bg:#eef4f3;
+  --card:#fff;
+  --ink:#1f2937;
+  --mut:#5b6b69;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#0e1a19;
+    --card:#15231f;
+    --ink:#e5efed;
+    --mut:#9fb3af;
+    --dark:#7ddad0;
+  }
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif;
+  min-height:100vh;
+}
+header {
+  background:var(--teal);
+  color:#fff;
+  text-align:center;
+  padding:22px 16px;
+}
+header h1 {
+  margin:0;
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:24px;
+  letter-spacing:.5px;
+}
+header p {
+  margin:4px 0 0;
+  font-size:12px;
+  letter-spacing:2px;
+  opacity:.85;
+}
+main {
+  max-width:640px;
+  margin:0 auto;
+  padding:20px 16px 40px;
+}
+.card {
+  background:var(--card);
+  border-radius:14px;
+  box-shadow:0 2px 14px rgba(0,0,0,.08);
+  padding:20px;
+  margin-top:16px;
+}
+h2 { margin:0 0 4px; font-size:18px; }
+.sub {
+  color:var(--mut);
+  font-size:13.5px;
+  margin:0 0 14px;
+}
+form { display:flex; gap:8px; }
+input {
+  flex:1;
+  min-width:0;
+  padding:11px 12px;
+  font:inherit;
+  font-size:15px;
+  border:1.5px solid #b7cbc8;
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  text-transform:uppercase;
+}
+input:focus {
+  outline:2px solid #5eead4;
+  border-color:var(--teal);
+}
+button {
+  padding:11px 18px;
+  border:0;
+  border-radius:10px;
+  background:var(--teal);
+  color:#fff;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+button:disabled { opacity:.6; cursor:wait; }
+.banner {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius:10px;
+  padding:12px 14px;
+  font-weight:700;
+  margin-bottom:14px;
+}
+.ok .banner { background:#e7f6ec; color:var(--ok); }
+.bad .banner { background:#fdecec; color:var(--bad); }
+@media(prefers-color-scheme:dark) {
+  .ok .banner { background:#12301f; }
+  .bad .banner { background:#3a1717; }
+}
+.ic {
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:15px;
+  flex:none;
+}
+.ok .ic { background:var(--ok); }
+.bad .ic { background:var(--bad); }
+dl {
+  margin:0;
+  display:grid;
+  grid-template-columns:130px 1fr;
+  gap:10px 12px;
+  font-size:14.5px;
+}
+dt { color:var(--mut); }
+dd {
+  margin:0;
+  font-weight:600;
+  word-break:break-word;
+}
+.name {
+  font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;
+  font-size:22px;
+  margin:0 0 12px;
+  color:var(--dark);
+}
+.warn {
+  font-size:12.5px;
+  color:var(--mut);
+  margin-top:14px;
+  line-height:1.6;
+}
+footer {
+  text-align:center;
+  font-size:12.5px;
+  color:var(--mut);
+  padding:0 16px 30px;
+  line-height:1.7;
+}
+@media(max-width:420px) {
+  dl { grid-template-columns:1fr; gap:2px; }
+  dd { margin-bottom:8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>BISMILLAH COMPUTER</h1>
+  <p>COMPUTER TRAINING &amp; DIGITAL SKILLS ACADEMY</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>সনদ যাচাই করুন</h2>
+    <p class="sub">
+      সনদে ছাপা সনদ নম্বরটি লিখুন, অথবা সনদের QR কোড স্ক্যান করুন।
+    </p>
+
+    <form id="f">
+      <input id="q"
+        placeholder="BC-2027-XXXXXXXXXX"
+        autocomplete="off"
+        spellcheck="false"
+        required>
+      <button id="verifyBtn" type="submit">যাচাই</button>
+    </form>
+  </div>
+
+  <div id="out"></div>
+</main>
+
+<footer>
+  গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার,
+  আগৈলঝাড়া, বরিশাল
+  <br>
+  মোবাইল: 01730-169444
+</footer>
+
+<script>
+/* Google Apps Script Web App URL */
+const API_URL =
+'https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+function showError(message) {
+  $('out').innerHTML = `
+    <div class="card bad">
+      <div class="banner">
+        <span class="ic">!</span>
+        ${esc(message)}
+      </div>
+      <p class="warn">
+        প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন:
+        01730-169444
+      </p>
+    </div>`;
+}
+
+async function check(id) {
+  id = String(id || '').trim().toUpperCase();
+
+  if (!id) {
+    $('out').innerHTML = '';
+    return;
+  }
+
+  $('verifyBtn').disabled = true;
+
+  $('out').innerHTML =
+    '<div class="card"><p class="sub">সনদ যাচাই হচ্ছে…</p></div>';
+
+  try {
+    const url = API_URL +
+      '?action=verify&id=' + encodeURIComponent(id) +
+      '&t=' + Date.now();
+
+    const response = await fetch(url, {
+      method:'GET',
+      redirect:'follow',
+      cache:'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Server connection failed');
+    }
+
+    const data = await response.json();
+
+    if (!data.success) {
+      throw new Error(data.message || 'যাচাই করা যায়নি।');
+    }
+
+    if (!data.verified || !data.certificate) {
+      showError('এই নম্বরে কোনো বৈধ সনদ পাওয়া যায়নি।');
+      return;
+    }
+
+    const s = data.certificate;
+
+    $('out').innerHTML = `
+      <div class="card ok">
+        <div class="banner">
+          <span class="ic">✓</span>
+          সনদটি বৈধ এবং রেকর্ডে পাওয়া গেছে
+        </div>
+
+        <p class="name">${esc(s.studentName)}</p>
+
+        <dl>
+          <dt>সনদ নম্বর</dt>
+          <dd>${esc(s.certificateID)}</dd>
+
+          <dt>পিতার নাম</dt>
+          <dd>${esc(s.fatherName || '—')}</dd>
+
+          <dt>কোর্স</dt>
+          <dd>${esc(s.courseName)}</dd>
+
+          <dt>সময়কাল</dt>
+          <dd>${esc(s.duration || '—')}</dd>
+
+          <dt>ফলাফল</dt>
+          <dd>${esc(s.grade || '—')}</dd>
+
+          <dt>ইস্যুর তারিখ</dt>
+          <dd>${esc(s.issueDate)}</dd>
+
+          <dt>অবস্থা</dt>
+          <dd>বৈধ (Valid)</dd>
+        </dl>
+
+        <p class="warn">
+          ইস্যুকারী: Bismillah Computer, গৈলা বাজার,
+          আগৈলঝাড়া, বরিশাল।
+          এটি প্রতিষ্ঠানের নিজস্ব প্রশিক্ষণ সনদ;
+          সরকারি বা বোর্ড-স্বীকৃত সনদ নয়।
+        </p>
+      </div>`;
+
+  } catch (error) {
+    showError(
+      'সার্ভারের সঙ্গে সংযোগ করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।'
+    );
+    console.error(error);
+
+  } finally {
+    $('verifyBtn').disabled = false;
+  }
+}
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+
+  const id = $('q').value.trim();
+
+  history.replaceState(
+    null,
+    '',
+    '?id=' + encodeURIComponent(id)
+  );
+
+  check(id);
+});
+
+const params = new URLSearchParams(location.search);
+const initialID = params.get('id');
+
+if (initialID) {
+  $('q').value = initialID;
+  check(initialID);
+}
+</script>
+
+</body>
+</html>
