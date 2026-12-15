@@ -9,176 +9,83 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --teal:#0F766E;
-  --dark:#134E4A;
-  --ok:#15803d;
-  --bad:#b91c1c;
-  --bg:#eef4f3;
-  --card:#fff;
-  --ink:#1f2937;
-  --mut:#5b6b69;
-}
-@media(prefers-color-scheme:dark) {
-  :root {
-    --bg:#0e1a19;
-    --card:#15231f;
-    --ink:#e5efed;
-    --mut:#9fb3af;
-    --dark:#7ddad0;
-  }
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif;
-  min-height:100vh;
-}
-header {
-  background:var(--teal);
-  color:#fff;
-  text-align:center;
-  padding:22px 16px;
-}
-header h1 {
-  margin:0;
-  font-family:"Playfair Display",Georgia,serif;
-  font-size:24px;
-  letter-spacing:.5px;
-}
-header p {
-  margin:4px 0 0;
-  font-size:12px;
-  letter-spacing:2px;
-  opacity:.85;
-}
-main {
-  max-width:640px;
-  margin:0 auto;
-  padding:20px 16px 40px;
-}
-.card {
-  background:var(--card);
-  border-radius:14px;
-  box-shadow:0 2px 14px rgba(0,0,0,.08);
-  padding:20px;
-  margin-top:16px;
-}
-h2 { margin:0 0 4px; font-size:18px; }
-.sub {
-  color:var(--mut);
-  font-size:13.5px;
-  margin:0 0 14px;
-}
-form { display:flex; gap:8px; }
-input {
-  flex:1;
-  min-width:0;
-  padding:11px 12px;
-  font:inherit;
-  font-size:15px;
-  border:1.5px solid #b7cbc8;
-  border-radius:10px;
-  background:transparent;
-  color:inherit;
-  text-transform:uppercase;
-}
-input:focus {
-  outline:2px solid #5eead4;
-  border-color:var(--teal);
-}
-button {
-  padding:11px 18px;
-  border:0;
-  border-radius:10px;
-  background:var(--teal);
-  color:#fff;
-  font:inherit;
-  font-weight:700;
-  cursor:pointer;
-}
-button:disabled { opacity:.6; cursor:wait; }
-.banner {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  border-radius:10px;
-  padding:12px 14px;
-  font-weight:700;
-  margin-bottom:14px;
-}
-.ok .banner { background:#e7f6ec; color:var(--ok); }
-.bad .banner { background:#fdecec; color:var(--bad); }
-@media(prefers-color-scheme:dark) {
-  .ok .banner { background:#12301f; }
-  .bad .banner { background:#3a1717; }
-}
-.ic {
-  width:26px;
-  height:26px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#fff;
-  font-size:15px;
-  flex:none;
-}
-.ok .ic { background:var(--ok); }
-.bad .ic { background:var(--bad); }
-dl {
-  margin:0;
-  display:grid;
-  grid-template-columns:130px 1fr;
-  gap:10px 12px;
-  font-size:14.5px;
-}
-dt { color:var(--mut); }
-dd {
-  margin:0;
-  font-weight:600;
-  word-break:break-word;
-}
-.name {
-  font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;
-  font-size:22px;
-  margin:0 0 12px;
-  color:var(--dark);
-}
-.warn {
-  font-size:12.5px;
-  color:var(--mut);
-  margin-top:14px;
-  line-height:1.6;
-}
-footer {
-  text-align:center;
-  font-size:12.5px;
-  color:var(--mut);
-  padding:0 16px 30px;
-  line-height:1.7;
-}
-@media(max-width:420px) {
-  dl { grid-template-columns:1fr; gap:2px; }
-  dd { margin-bottom:8px; }
-}
+:root{--teal:#0f766e;--deep:#0b3f3b;--mint:#d9f4ee;--ok:#15803d;--bad:#b91c1c;--bg:#f2f7f6;--card:#fff;--ink:#142b29;--mut:#647b77;--line:#dce9e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 0%,#d9f4ee 0,transparent 32%),var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif}
+a{color:inherit}
+.site-header{background:linear-gradient(125deg,#083f3b,#0f766e 65%,#15998d);color:#fff;padding:22px 18px 64px;position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff26;border-radius:50%;right:-70px;top:-145px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.nav{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:#ffffff20;border:1px solid #ffffff50;display:grid;place-items:center;font-size:22px;font-weight:700}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:.5px}
+.brand-tag{font-size:10px;opacity:.8;letter-spacing:1.3px;margin-top:2px}
+.home-link{border:1px solid #ffffff75;border-radius:999px;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+.home-link:hover{background:#fff;color:var(--deep)}
+.hero{max-width:980px;margin:32px auto 0;position:relative;z-index:1;text-align:center}
+.eyebrow{display:inline-block;border:1px solid #ffffff55;background:#ffffff14;border-radius:999px;padding:6px 13px;font-size:12px}
+.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.25;margin:14px 0 8px}
+.hero p{margin:0;color:#d9f4ee;font-size:14px}
+main{max-width:720px;margin:-38px auto 0;padding:0 16px 42px;position:relative;z-index:2}
+.card{background:var(--card);border:1px solid #e4eeeb;border-radius:22px;box-shadow:0 16px 45px #0b3f3b12;padding:clamp(18px,4vw,28px);margin-top:16px}
+.verify-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px}
+.verify-icon{width:46px;height:46px;border-radius:15px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:23px;flex:none}
+h2{margin:0 0 5px;font-size:20px}
+.sub{color:var(--mut);font-size:13.5px;line-height:1.7;margin:0}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:14px 15px;font:inherit;font-size:15px;border:1.5px solid #c7d9d5;border-radius:13px;background:#fbfefd;color:var(--ink);text-transform:uppercase;transition:.2s}
+input:focus{outline:3px solid #99e6d9;border-color:var(--teal)}
+button{padding:12px 22px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--teal),#0b5b54);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 14px #0f766e30;transition:transform .2s,opacity .2s}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.banner{display:flex;align-items:center;gap:10px;border-radius:13px;padding:13px 15px;font-weight:700;margin-bottom:18px;line-height:1.6}
+.ok .banner{background:#e8f7ed;color:var(--ok)}
+.bad .banner{background:#fff0ef;color:var(--bad)}
+.ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.ok .ic{background:var(--ok)}.bad .ic{background:var(--bad)}
+dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:12px 14px;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;font-weight:700;word-break:break-word}
+.name{font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;font-size:25px;margin:0 0 17px;color:var(--deep)}
+.warn{font-size:12.5px;color:var(--mut);margin-top:18px;line-height:1.8;padding:12px 14px;background:#f5f9f8;border-radius:12px}
+.help-card{text-align:center;background:linear-gradient(135deg,#e8f7f3,#f8fcfb);border:1px solid #d7ebe6}
+.help-card h3{margin:0 0 6px;font-size:17px}.help-card p{margin:0;color:var(--mut);font-size:13px;line-height:1.7}
+.site-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;padding:11px 17px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
+.site-button:hover{background:var(--teal);transform:translateY(-1px)}
+footer{text-align:center;color:var(--mut);padding:4px 16px 28px;font-size:12.5px;line-height:1.9}
+footer a{color:var(--teal);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:520px){.site-header{padding-bottom:58px}.brand-name{font-size:14px}.brand-tag{font-size:8px}.home-link{font-size:11px;padding:8px 11px}.hero{margin-top:25px}form{flex-direction:column}form button{width:100%;padding:13px}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:9px}.card{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 
 <body>
 
-<header>
-  <h1>BISMILLAH COMPUTER</h1>
-  <p>COMPUTER TRAINING &amp; DIGITAL SKILLS ACADEMY</p>
+<header class="site-header">
+  <nav class="nav" aria-label="প্রধান নেভিগেশন">
+    <a class="brand" href="https://bismillahcomputer.netlify.app/" target="_blank" rel="noopener">
+      <span class="brand-mark">BC</span>
+      <span><span class="brand-name">BISMILLAH COMPUTER</span><br><span class="brand-tag">DIGITAL SKILLS ACADEMY</span></span>
+    </a>
+    <a class="home-link" href="https://bismillahcomputer.netlify.app/" target="_blank" rel="noopener">মূল ওয়েবসাইট ↗</a>
+  </nav>
+  <div class="hero">
+    <span class="eyebrow">OFFICIAL CERTIFICATE PORTAL</span>
+    <h1>অনলাইন সনদ যাচাই</h1>
+    <p>আপনার সনদের সত্যতা যাচাই করুন সহজেই, যেকোনো সময়।</p>
+  </div>
 </header>
 
 <main>
   <div class="card">
-    <h2>সনদ যাচাই করুন</h2>
-    <p class="sub">
-      সনদে ছাপা সনদ নম্বরটি লিখুন, অথবা সনদের QR কোড স্ক্যান করুন।
-    </p>
+    <div class="verify-head">
+      <span class="verify-icon" aria-hidden="true">✓</span>
+      <div>
+        <h2>সনদ যাচাই করুন</h2>
+        <p class="sub">সনদে ছাপা নম্বরটি লিখুন অথবা QR কোড স্ক্যান করে এই পেজে আসুন।</p>
+      </div>
+    </div>
 
     <form id="f">
       <input id="q"
@@ -193,11 +100,15 @@ footer {
   <div id="out"></div>
 </main>
 
+<section class="card help-card">
+  <h3>আরও জানতে চান?</h3>
+  <p>Bismillah Computer-এর প্রশিক্ষণ, ডিজিটাল সেবা ও অন্যান্য তথ্য জানতে আমাদের মূল ওয়েবসাইট ভিজিট করুন।</p>
+  <a class="site-button" href="https://bismillahcomputer.netlify.app/" target="_blank" rel="noopener">Bismillah Computer ওয়েবসাইট দেখুন ↗</a>
+</section>
 <footer>
-  গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার,
-  আগৈলঝাড়া, বরিশাল
-  <br>
-  মোবাইল: 01730-169444
+  গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার, আগৈলঝাড়া, বরিশাল<br>
+  মোবাইল: <a href="tel:+8801730169444">01730-169444</a><br>
+  <a href="https://bismillahcomputer.netlify.app/" target="_blank" rel="noopener">bismillahcomputer.netlify.app</a>
 </footer>
 
 <script>
