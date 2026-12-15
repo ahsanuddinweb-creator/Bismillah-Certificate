@@ -113,9 +113,30 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
   .cert{box-shadow:none;page-break-after:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+body.locked .app{display:none}
+#adminGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f1f5f4}
+body:not(.locked) #adminGate{display:none}
+.gate-card{width:min(100%,390px);background:#fff;border:1px solid #d7e3e1;border-radius:14px;padding:26px;box-shadow:0 8px 28px rgba(0,0,0,.08)}
+.gate-card h1{margin:0 0 8px;color:#0F766E;font-size:22px}
+.gate-card p{color:#52615f;font-size:14px;line-height:1.6}
+.gate-card button{width:100%;margin-top:14px;background:#0F766E;color:#fff}
+#gateMsg{min-height:22px;color:#b91c1c;font-size:13px;margin-top:10px}
+@media print{#adminGate{display:none!important}}
+
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="adminGate">
+  <form class="gate-card" onsubmit="return unlockAdmin(event)">
+    <h1>BISMILLAH COMPUTER</h1>
+    <p>সার্টিফিকেট তৈরি করার জন্য Admin Password দিন।</p>
+    <label for="adminPassword">Admin Password</label>
+    <input id="adminPassword" type="password" autocomplete="current-password" required>
+    <button type="submit">প্রবেশ করুন</button>
+    <div id="gateMsg" role="alert"></div>
+  </form>
+</div>
 <div class="app">
 <aside class="panel">
   <h1>সনদ তৈরির টুল</h1>
@@ -2562,6 +2583,21 @@ var qrcode = function() {
 </script>
 <script>
 const $=id=>document.getElementById(id);
+const ADMIN_PASSWORD='BCCERTIFICATE00';
+function unlockAdmin(event){
+  event.preventDefault();
+  const entered=$('adminPassword').value;
+  if(entered===ADMIN_PASSWORD){
+    document.body.classList.remove('locked');
+    $('gateMsg').textContent='';
+    $('adminPassword').value='';
+    return false;
+  }
+  $('gateMsg').textContent='পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
+  $('adminPassword').value='';
+  $('adminPassword').focus();
+  return false;
+}
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
