@@ -169,12 +169,13 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
   <details>
     <summary>প্রথমবার চালু করার ধাপ (সব ফ্রি)</summary>
     <ol>
-      <li>Google Sheet বানান। প্রথম সারিতে লিখুন: <b>ID, Name, Father, Roll, Course, Period, Result, Issue, Status</b></li>
-      <li>Sheet-এ File → Share → <b>Publish to web</b> → Format: <b>CSV</b> → Publish। যে লিংক পাবেন সেটি কপি করুন।</li>
-      <li><b>verify.html</b> ফাইলটি Notepad-এ খুলে উপরের <b>SHEET_CSV_URL</b>-এর ফাঁকা জায়গায় লিংকটি বসান ও Save করুন।</li>
-      <li>netlify.com/drop অথবা GitHub Pages-এ ফাইলটি ফ্রি আপলোড করুন। যে লিংক পাবেন (…/verify.html) সেটি উপরে “ভেরিফাই পেজের লিংক” ঘরে দিন।</li>
-      <li>প্রতিটি সনদ বানিয়ে সারি কপি করে Sheet-এর নিচে পেস্ট করুন (Ctrl+V)। Status ঘরে <b>Valid</b> লিখুন।</li>
-      <li>সনদ বাতিল করতে চাইলে Status ঘরে <b>Revoked</b> লিখুন।</li>
+      <li>Google Sheet-এর প্রথম সারিতে ১০টি কলাম থাকতে হবে: <b>Certificate ID, Student Name, Father Name, Roll, Course Name, Duration, Issue Date, Grade, Status, Created At</b>।</li>
+      <li>Google Apps Script-এর <b>Code.gs</b>-এ সর্বশেষ কোড বসিয়ে Save করুন। একবার <b>setupSystem</b> চালিয়ে অনুমতি দিন।</li>
+      <li>Apps Script-এ <b>Deploy → Manage deployments → Edit → New version → Deploy</b> করে Web App আপডেট করুন। Access সেটিংসে প্রয়োজন অনুযায়ী <b>Anyone</b> নির্বাচন করুন।</li>
+      <li><b>2_verify.html</b> ও <b>1_Certificate_Maker.html</b> একই ওয়েবসাইটে আপলোড করুন।</li>
+      <li>এখানে “ভেরিফাই পেজের লিংক” ঘরে আপনার ওয়েবসাইটের <b>2_verify.html</b> পেজের সম্পূর্ণ URL দিন।</li>
+      <li>শিক্ষার্থীর তথ্য লিখে <b>Print / PDF করুন</b> চাপুন। তথ্য Google Sheet-এ স্বয়ংক্রিয়ভাবে সেভ হবে; আলাদা করে সারি পেস্ট করতে হবে না।</li>
+      <li>সনদ বাতিল করতে Google Sheet-এর ওই সারির <b>Status</b> ঘরে <b>Revoked</b> লিখুন। বৈধ রাখতে <b>Valid</b> রাখুন।</li>
     </ol>
   </details>
 </aside>
