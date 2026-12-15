@@ -164,7 +164,7 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
   <button class="ghost" id="copyrow" type="button">📋 Google Sheet-এর জন্য সারি কপি করুন</button>
   <div class="hint" id="msg"></div>
 
-  <div class="note"><b>জরুরি:</b> সনদ ছাপার আগে সারিটি কপি করে Google Sheet-এ পেস্ট করুন। না করলে QR স্ক্যান করলে “পাওয়া যায়নি” দেখাবে।</div>
+  <div class="note"><b>জরুরি:</b> “Print / PDF করুন” চাপলে শিক্ষার্থীর তথ্য Google Sheet-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে। চাইলে “সারি কপি করুন” বোতামটি ব্যাকআপ হিসেবে ব্যবহার করতে পারবেন।</div>
 
   <details>
     <summary>প্রথমবার চালু করার ধাপ (সব ফ্রি)</summary>
@@ -2565,6 +2565,10 @@ const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','from','to','issue','batch','s1','s2','s1n','s2n'];
+const API_URL='https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
+let savedCertificateId=store.get('bc_saved_certificate_id','');
+let savedPayload=store.get('bc_saved_payload','');
+let savingPromise=null;
 
 function todayBn(){const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())}
 function newId(){
@@ -2576,6 +2580,50 @@ function newId(){
   for(let i=0;i<4;i++)c+=A[r[i]%A.length];
   $('cid').value=`BC-${y}-${String(n).padStart(4,'0')}-${c}`;
 }
+async function saveCertificate(){
+  const data={
+    studentName:$('name').value.trim(),
+    fatherName:$('father').value.trim(),
+    roll:$('roll').value.trim(),
+    courseName:$('course').value.trim()+($('extra').value.trim()?' + '+$('extra').value.trim():''),
+    duration:$('duration').value.trim(),
+    issueDate:$('issue').value.trim(),
+    grade:$('result').value.trim()
+  };
+  const payloadKey=JSON.stringify(data);
+  if(savedCertificateId&&savedPayload===payloadKey){
+    $('cid').value=savedCertificateId;
+    return savedCertificateId;
+  }
+  if(savingPromise) await savingPromise;
+  if(savedCertificateId&&savedPayload===payloadKey){
+    $('cid').value=savedCertificateId;
+    return savedCertificateId;
+  }
+  savingPromise=(async()=>{
+    $('msg').textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
+    const response=await fetch(API_URL,{
+      method:'POST',
+      redirect:'follow',
+      body:JSON.stringify(data)
+    });
+    if(!response.ok) throw new Error('সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি।');
+    const result=await response.json();
+    if(!result.success||!result.certificateID){
+      throw new Error(result.message||'সনদ নম্বর পাওয়া যায়নি। Apps Script-এর POST ব্যবস্থা পরীক্ষা করুন।');
+    }
+    savedCertificateId=String(result.certificateID);
+    savedPayload=payloadKey;
+    store.set('bc_saved_certificate_id',savedCertificateId);
+    store.set('bc_saved_payload',savedPayload);
+    $('cid').value=savedCertificateId;
+    $('msg').textContent='Google Sheet-এ সফলভাবে সংরক্ষিত হয়েছে।';
+    return savedCertificateId;
+  })();
+  try{return await savingPromise;}
+  finally{savingPromise=null;}
+}
+
 function verifyUrl(id){
   let b=$('base').value.trim();
   if(!b)return 'https://example.com/verify.html?id='+encodeURIComponent(id);
@@ -2636,7 +2684,13 @@ function row(){
   const clean=s=>String(s).replace(/[\t\r\n]+/g,' ');
   return [id,$('name').value,$('father').value,$('roll').value,course,period,$('result').value,$('issue').value,'Valid'].map(clean).join('\t');
 }
-fields.forEach(k=>{const e=$(k);const v=store.get('bc_'+k,null);if(v!==null&&k!=='cid')e.value=v;e.addEventListener('input',render);e.addEventListener('change',render)});
+fields.forEach(k=>{
+  const e=$(k);
+  const v=store.get('bc_'+k,null);
+  if(v!==null&&k!=='cid')e.value=v;
+  e.addEventListener('input',render);
+  e.addEventListener('change',render);
+});
 $('issue').value=$('issue').value||todayBn();
 const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;else newId();
 $('newid').onclick=()=>{newId();render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।'};
@@ -2645,10 +2699,22 @@ $('copyrow').onclick=async()=>{
   try{await navigator.clipboard.writeText(t);$('msg').textContent='কপি হয়েছে। এখন Google Sheet-এর নিচের খালি সারিতে Ctrl+V করুন।'}
   catch(e){prompt('এই লেখাটি কপি করুন (Ctrl+C):',t)}
 };
-$('print').onclick=()=>{
+$('print').onclick=async()=>{
   if(!$('name').value.trim()){alert('আগে শিক্ষার্থীর নাম লিখুন।');return}
   if(!$('base').value.trim()&&!confirm('ভেরিফাই পেজের লিংক দেওয়া হয়নি — QR কোড কাজ করবে না। তবুও ছাপবেন?'))return;
-  window.print();
+  const btn=$('print');
+  try{
+    btn.disabled=true;
+    btn.textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
+    await saveCertificate();
+    render();
+    window.print();
+  }catch(error){
+    alert('সনদ Google Sheet-এ সংরক্ষণ করা যায়নি: '+(error.message||'অজানা সমস্যা'));
+  }finally{
+    btn.disabled=false;
+    btn.textContent='🖨 Print / PDF করুন';
+  }
 };
 window.addEventListener('resize',fit);
 render();
