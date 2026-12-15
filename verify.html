@@ -176,7 +176,7 @@ function renderMessage(type, title, detail) {
 }
 
 function renderCertificate(data) {
-  const active = /^(valid|active)$/i.test(String(data.status || 'Valid').trim());
+  const active = String(data.status || 'Active').trim().toLowerCase() === 'active';
   const type = active ? 'ok' : 'bad';
   const title = active
     ? 'সনদটি বৈধ — প্রতিষ্ঠানের রেকর্ডে পাওয়া গেছে'
@@ -208,7 +208,7 @@ function renderCertificate(data) {
 }
 
 async function check(id) {
-  id = String(id || '').trim().toUpperCase().replace(/[\\s\\u200B-\\u200D\\uFEFF]/g, '');
+  id = String(id || '').trim().toUpperCase();
   if (!id) {
     $('out').innerHTML = '';
     return;
@@ -218,40 +218,24 @@ async function check(id) {
   renderMessage('', 'সনদ যাচাই হচ্ছে…', 'অনুগ্রহ করে অপেক্ষা করুন।');
 
   try {
-    // Apps Script-এর doGet(e) action=verify ছাড়া verification চালায় না।
-    const url = API_URL + '?action=verify&id=' + encodeURIComponent(id) + '&t=' + Date.now();
+    const url = API_URL + '?id=' + encodeURIComponent(id) + '&t=' + Date.now();
     const response = await fetch(url, { method:'GET', redirect:'follow', cache:'no-store' });
     if (!response.ok) throw new Error('HTTP ' + response.status);
 
     const data = await response.json();
 
-    // বর্তমান Apps Script response: {success, verified, certificate:{...}}
-    if (data && data.verified === true && data.certificate) {
-      const cert = data.certificate;
-      renderCertificate({
-        certificateId: cert.certificateID || cert.certificateId || id,
-        name: cert.studentName || cert.name,
-        course: cert.courseName || cert.course,
-        issueDate: cert.issueDate || cert.issue,
-        grade: cert.grade || cert.result,
-        status: cert.status || 'Valid'
-      });
-    } else if (data && data.valid === true) {
-      // পুরোনো response format-এর সঙ্গে সামঞ্জস্য
+    if (data && data.valid === true) {
       renderCertificate(data);
-    } else if (data && data.success === false) {
-      throw new Error(data.message || 'Verification service returned an error');
     } else {
       renderMessage('bad', 'সনদটি পাওয়া যায়নি', 'সনদ নম্বরটি ঠিক আছে কি না পরীক্ষা করুন। প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন: 01730-169444');
     }
   } catch (error) {
-    renderMessage('bad', 'যাচাই করা যাচ্ছে না', 'ইন্টারনেট সংযোগ অথবা সার্ভারের সমস্যা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন। প্রয়োজনে 01730-169444 নম্বরে যোগাযোগ করুন।');
+    renderMessage('bad', 'যাচাই করা যাচ্ছে না', 'ইন্টারনেট সংযোগ পরীক্ষা করে কিছুক্ষণ পর আবার চেষ্টা করুন। প্রয়োজনে 01730-169444 নম্বরে যোগাযোগ করুন।');
     console.error('Certificate verification error:', error);
   } finally {
     $('verifyBtn').disabled = false;
   }
 }
-
 $('f').addEventListener('submit', event => {
   event.preventDefault();
   const id = $('q').value.trim();
