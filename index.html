@@ -122,7 +122,7 @@ body:not(.locked) #adminGate{display:none}
 .gate-card p{color:#52615f;font-size:14px;line-height:1.6}
 .gate-card button{width:100%;margin-top:14px;background:#0F766E;color:#fff}
 #gateMsg{min-height:22px;color:#b91c1c;font-size:13px;margin-top:10px}
-@media print{#adminGate{display:none!important}}
+@media print{#adminGate{display:none!important}body>iframe,body>a[href*="netlify.com"],.netlify-badge,[data-netlify-badge],iframe[src*="netlify"]{display:none!important}}
 
 </style>
 </head>
@@ -181,7 +181,8 @@ body:not(.locked) #adminGate{display:none}
     <div><label>পরিচালকের নাম (ঐচ্ছিক)</label><input id="s2n"></div>
   </div>
 
-  <button class="primary" id="print" type="button">🖨 Print / PDF করুন</button>
+  <button class="primary" id="downloadPdf" type="button">📥 PDF Download করুন</button>
+  <button class="ghost" id="print" type="button">🖨 Print করুন</button>
   <button class="ghost" id="copyrow" type="button">📋 Google Sheet-এর জন্য সারি কপি করুন</button>
   <div class="hint" id="msg"></div>
 
@@ -2736,23 +2737,28 @@ $('copyrow').onclick=async()=>{
   try{await navigator.clipboard.writeText(t);$('msg').textContent='কপি হয়েছে। এখন Google Sheet-এর নিচের খালি সারিতে Ctrl+V করুন।'}
   catch(e){prompt('এই লেখাটি কপি করুন (Ctrl+C):',t)}
 };
-$('print').onclick=async()=>{
+async function printOrDownloadCertificate(button,mode){
   if(!$('name').value.trim()){alert('আগে শিক্ষার্থীর নাম লিখুন।');return}
-  if(!$('base').value.trim()&&!confirm('ভেরিফাই পেজের লিংক দেওয়া হয়নি — QR কোড কাজ করবে না। তবুও ছাপবেন?'))return;
-  const btn=$('print');
+  if(!$('base').value.trim()&&!confirm('ভেরিফাই পেজের লিংক দেওয়া হয়নি — QR কোড কাজ করবে না। তবুও চালিয়ে যাবেন?'))return;
+  const original=button.textContent;
   try{
-    btn.disabled=true;
-    btn.textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
+    button.disabled=true;
+    button.textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
     await saveCertificate();
     render();
+    if(mode==='pdf'){
+      alert('এবার Print window-তে Destination থেকে “Save as PDF” নির্বাচন করুন। More settings-এ Headers and footers বন্ধ রাখুন, তাহলে ওয়েবসাইটের কোনো লেখা PDF-এ আসবে না।');
+    }
     window.print();
   }catch(error){
     alert('সনদ Google Sheet-এ সংরক্ষণ করা যায়নি: '+(error.message||'অজানা সমস্যা'));
   }finally{
-    btn.disabled=false;
-    btn.textContent='🖨 Print / PDF করুন';
+    button.disabled=false;
+    button.textContent=original;
   }
-};
+}
+$('downloadPdf').onclick=()=>printOrDownloadCertificate($('downloadPdf'),'pdf');
+$('print').onclick=()=>printOrDownloadCertificate($('print'),'print');
 window.addEventListener('resize',fit);
 render();
 </script>
