@@ -276,7 +276,7 @@ body:not(.locked) #adminGate{display:none}
       <div class="logo">BC</div>
       <div class="c2org">Bismillah Computer</div>
       <div class="c2org2">Computer Training &amp; Digital Skills Academy</div>
-      <div class="c2addr">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal &nbsp;|&nbsp; 01730-169444</div>
+      <div class="c2addr">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal &nbsp;|&nbsp; 01730-169444 &nbsp;|&nbsp; bismillahcomputer290@gmail.com</div>
       <div class="c2box"><div><b>Session :</b> <span id="k_session"></span></div><div><b>Batch Name :</b> <span id="k_batch"></span></div><div><b>Serial No. :</b> <span id="k_id"></span></div></div>
     </div>
     <div class="c2title">CERTIFICATE OF COMPLETION</div>
@@ -2769,7 +2769,7 @@ const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
 // Exam Portal থেকে এলে আগের Certificate ID ও ফলাফলের তথ্য স্বয়ংক্রিয়ভাবে বসাও।
 const examParams=new URLSearchParams(window.location.search);
 if(examParams.get('fromExam')==='1'){
-  ['cid','name','father','roll','course','result','examDate','issue'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
+  ['cid','name','father','roll','course','result','examDate','issue','dob','studentId','totalMarks','obtainedMarks','percentage','grade','skills'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
   if(!$('base').value.trim())$('base').value='https://bismillah-certificate-verify.netlify.app/verify.html';
 }
 render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।';
