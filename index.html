@@ -133,6 +133,9 @@ body:not(.locked) #adminGate{display:none}
     <p>সার্টিফিকেট তৈরি করার জন্য Admin Password দিন।</p>
     <label for="adminPassword">Admin Password</label>
     <input id="adminPassword" type="password" autocomplete="current-password" required>
+    <label for="examAdminKey">Exam Portal Admin Key (প্রথমবার)</label>
+    <input id="examAdminKey" type="password" autocomplete="off" placeholder="প্রথমবার Admin Key দিন">
+    <p style="font-size:12px;color:#52615f;margin:8px 0 0">প্রথমবার Key যাচাই হলে এই ব্রাউজারে লগইন সেশন সংরক্ষিত থাকবে। পরেরবার শুধু Password দিলেই হবে।</p>
     <button type="submit">প্রবেশ করুন</button>
     <div id="gateMsg" role="alert"></div>
   </form>
@@ -2586,19 +2589,62 @@ var qrcode = function() {
 <script>
 const $=id=>document.getElementById(id);
 const ADMIN_PASSWORD='BCCERTIFICATE00';
-function unlockAdmin(event){
+const EXAM_ADMIN_API='https://script.google.com/macros/s/AKfycbwbP4tbcZJkVKa6CfDLyIPDww4PbPHnDpBhH9ZpYmcK659J32O_kkHmo4zxd7sW2mYw/exec';
+const ADMIN_TOKEN_KEY='bc_exam_admin_session_v2';
+async function examAdminApi(action,data={}){
+  const response=await fetch(EXAM_ADMIN_API,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action,...data})
+  });
+  if(!response.ok)throw new Error('Exam Portal সার্ভারে সংযোগ করা যায়নি।');
+  return response.json();
+}
+async function validateSavedAdminToken(){
+  const token=localStorage.getItem(ADMIN_TOKEN_KEY)||'';
+  if(!token)return false;
+  try{
+    const result=await examAdminApi('manualAdminStudents',{adminToken:token});
+    if(result&&result.success)return true;
+  }catch(error){}
+  localStorage.removeItem(ADMIN_TOKEN_KEY);
+  return false;
+}
+async function unlockAdmin(event){
   event.preventDefault();
   const entered=$('adminPassword').value;
-  if(entered===ADMIN_PASSWORD){
+  if(entered!==ADMIN_PASSWORD){
+    $('gateMsg').textContent='পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
+    $('adminPassword').value='';
+    $('adminPassword').focus();
+    return false;
+  }
+  const submit=$('adminGate').querySelector('button[type="submit"]');
+  submit.disabled=true;
+  submit.textContent='যাচাই হচ্ছে…';
+  try{
+    let valid=await validateSavedAdminToken();
+    if(!valid){
+      const key=$('examAdminKey').value.trim();
+      if(!key)throw new Error('প্রথমবার প্রবেশের জন্য Exam Portal Admin Key দিন।');
+      const login=await examAdminApi('adminLogin',{adminKey:key});
+      if(!login||!login.success||!login.token)throw new Error(login?.message||'Admin Key সঠিক নয়।');
+      localStorage.setItem(ADMIN_TOKEN_KEY,login.token);
+      $('examAdminKey').value='';
+      valid=await validateSavedAdminToken();
+      if(!valid)throw new Error('Admin Key যাচাই সম্পন্ন হয়নি। আবার চেষ্টা করুন।');
+    }
     document.body.classList.remove('locked');
     $('gateMsg').textContent='';
     $('adminPassword').value='';
     return false;
+  }catch(error){
+    $('gateMsg').textContent=error.message||'প্রবেশ করা যায়নি।';
+    return false;
+  }finally{
+    submit.disabled=false;
+    submit.textContent='প্রবেশ করুন';
   }
-  $('gateMsg').textContent='পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
-  $('adminPassword').value='';
-  $('adminPassword').focus();
-  return false;
 }
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
