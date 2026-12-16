@@ -107,6 +107,10 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 .c2sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:17mm;margin-top:1mm;text-align:center;align-items:end}
 .c2sigs .ln{border-top:.35mm solid #333;padding-top:1.1mm;font-weight:700;font-size:3.4mm;min-height:7mm;color:#343b42}
 .c2sigs .ln small{display:block;font-weight:400;font-size:2.7mm;color:#59636b}
+.c2sigs .seal{width:24mm;height:24mm;border:.7mm double #167e9a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-self:center;color:#167e9a;transform:rotate(-8deg);outline:.3mm solid #167e9a;outline-offset:-2mm}
+.c2sigs .seal span{font-family:Georgia,serif;font-weight:700;font-size:2.7mm;letter-spacing:.2mm}
+.c2sigs .seal b{font-size:2.2mm;letter-spacing:.1mm}
+.c2sigs .seal small{font-size:1.9mm;letter-spacing:.4mm}
 .c2disc{text-align:center;font-size:2.1mm;color:#747d83;margin-top:2mm}
 @media(max-width:1100px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
 @page{size:A4 landscape;margin:0}
@@ -297,9 +301,9 @@ body:not(.locked) #adminGate{display:none}
         <div class="c2qr"><div class="txt" style="text-align:right"><b id="k_id2"></b>Scan to verify<br>this certificate</div><div class="box" id="k_qr"></div></div>
       </div>
       <div class="c2sigs">
-        <div><div style="height:9mm"></div><div class="ln">Prepared by</div></div>
-        <div><div style="height:9mm"></div><div class="ln"><span id="k_s1n"></span><small id="k_s1"></small></div></div>
-        <div><div style="height:9mm"></div><div class="ln"><span id="k_s2n"></span><small id="k_s2"></small></div></div>
+        <div><div style="height:9mm"></div><div class="ln"><span id="k_s1n"></span><small id="k_s1">প্রশিক্ষক</small></div></div>
+        <div class="seal"><span>BISMILLAH</span><b>OFFICIAL SEAL</b><small>COMPUTER</small></div>
+        <div><div style="height:9mm"></div><div class="ln"><span id="k_s2n"></span><small id="k_s2">পরিচালক</small></div></div>
       </div>
       <div class="c2disc">This is Bismillah Computer's own training certificate; it is not a government or board-recognised certificate.</div>
     </div>
