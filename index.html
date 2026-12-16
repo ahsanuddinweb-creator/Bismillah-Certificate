@@ -2730,6 +2730,12 @@ fields.forEach(k=>{
 });
 $('issue').value=$('issue').value||todayBn();
 const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
+// Exam Portal থেকে এলে আগের Certificate ID ও ফলাফলের তথ্য স্বয়ংক্রিয়ভাবে বসাও।
+const examParams=new URLSearchParams(window.location.search);
+if(examParams.get('fromExam')==='1'){
+  ['cid','name','roll','course','result'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
+  if(!$('base').value.trim())$('base').value='https://bismillah-certificate-verify.netlify.app/verify.html';
+}
 render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।';
 $('copyrow').onclick=async()=>{
   const t=row();
