@@ -63,6 +63,7 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 .facts div b{font-weight:700;color:var(--dark)}
 .foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:62mm 1fr 62mm;align-items:end;gap:6mm}
 .qr{display:flex;align-items:flex-end;gap:2.5mm;text-align:left}
+.foot>.qr{grid-column:3;justify-self:end;flex-direction:row-reverse;text-align:right}
 .qr .box{width:26mm;height:26mm;background:#fff;padding:1.4mm;border:.3mm solid #c9d6d3}
 .qr .box svg{width:100%;height:100%;display:block}
 .qr .txt{font-size:2.5mm;line-height:1.45;color:#475569}
@@ -173,9 +174,10 @@ body:not(.locked) #adminGate{display:none}
     <div><label>শেষের তারিখ</label><input id="to" placeholder="৩১/০৩/২০২৭"></div>
   </div>
   <div class="row2">
+    <div><label>পরীক্ষার তারিখ</label><input id="examDate" placeholder="১৬/১২/২০২৬"></div>
     <div><label>ইস্যুর তারিখ</label><input id="issue"></div>
-    <div><label>ব্যাচ</label><input id="batch" placeholder="ব্যাচ-০১"></div>
   </div>
+  <label>ব্যাচ</label><input id="batch" placeholder="ব্যাচ-০১">
   <div class="row2">
     <div><label>বাঁ স্বাক্ষর (পদবি)</label><input id="s1" value="প্রশিক্ষক"></div>
     <div><label>ডান স্বাক্ষর (পদবি)</label><input id="s2" value="পরিচালক"></div>
@@ -2657,7 +2659,7 @@ async function unlockAdmin(event){
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','from','to','issue','batch','s1','s2','s1n','s2n'];
+const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','examDate','from','to','issue','batch','s1','s2','s1n','s2n'];
 
 
 function todayBn(){const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())}
@@ -2682,6 +2684,7 @@ function render(){
   const m=[];
   if($('father').value)m.push('পিতা: '+$('father').value);
   if($('roll').value)m.push('রোল/রেজি.: '+$('roll').value);
+  if($('examDate').value)m.push('পরীক্ষার তারিখ: '+$('examDate').value);
   if($('batch').value)m.push($('batch').value);
   $('v_meta').textContent=m.join('   |   ');
   $('v_course').textContent=$('course').value;
@@ -2733,7 +2736,7 @@ const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
 // Exam Portal থেকে এলে আগের Certificate ID ও ফলাফলের তথ্য স্বয়ংক্রিয়ভাবে বসাও।
 const examParams=new URLSearchParams(window.location.search);
 if(examParams.get('fromExam')==='1'){
-  ['cid','name','roll','course','result'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
+  ['cid','name','father','roll','course','result','examDate','issue'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
   if(!$('base').value.trim())$('base').value='https://bismillah-certificate-verify.netlify.app/verify.html';
 }
 render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।';
