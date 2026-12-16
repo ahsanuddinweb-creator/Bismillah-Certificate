@@ -174,6 +174,19 @@ body:not(.locked) #adminGate{display:none}
     <div><label>শেষের তারিখ</label><input id="to" placeholder="৩১/০৩/২০২৭"></div>
   </div>
   <div class="row2">
+    <div><label>জন্মতারিখ (ঐচ্ছিক)</label><input id="dob" placeholder="দিন/মাস/বছর"></div>
+    <div><label>শিক্ষার্থী আইডি (ঐচ্ছিক)</label><input id="studentId" placeholder="Student ID"></div>
+  </div>
+  <div class="row2">
+    <div><label>মোট নম্বর</label><input id="totalMarks" type="number" min="0" placeholder="যেমন ১০০"></div>
+    <div><label>প্রাপ্ত নম্বর</label><input id="obtainedMarks" type="number" min="0" placeholder="যেমন ৮৫"></div>
+  </div>
+  <div class="row2">
+    <div><label>শতকরা (খালি রাখলে হিসাব হবে)</label><input id="percentage" placeholder="যেমন ৮৫%"></div>
+    <div><label>গ্রেড</label><input id="grade" placeholder="যেমন A+"></div>
+  </div>
+  <label>দক্ষতা / অর্জনের বিবরণ (ঐচ্ছিক)</label><textarea id="skills" rows="2" placeholder="যেমন: বাংলা ও ইংরেজি টাইপিং, MS Word, Excel, PowerPoint, Internet ব্যবহার"></textarea>
+  <div class="row2">
     <div><label>পরীক্ষার তারিখ</label><input id="examDate" placeholder="১৬/১২/২০২৬"></div>
     <div><label>ইস্যুর তারিখ</label><input id="issue"></div>
   </div>
@@ -229,6 +242,8 @@ body:not(.locked) #adminGate{display:none}
     <div class="course" id="v_course"></div>
     <div class="addl" id="v_extra"></div>
     <div class="facts" id="v_facts"></div>
+    <div class="addl" id="v_skills"></div>
+    <div class="body" style="font-size:3.2mm;margin-top:1.2mm">অভিনন্দন! আপনার অর্জিত জ্ঞান ও দক্ষতা ভবিষ্যৎ পথচলায় সহায়ক হোক। &nbsp;|&nbsp; Congratulations on your achievement.</div>
 
     <div class="foot">
       <div class="qr">
@@ -248,7 +263,7 @@ body:not(.locked) #adminGate{display:none}
         <div class="sig"><div class="sp"></div><div class="ln" id="v_s1"></div></div>
         <div class="sig"><div class="sp"></div><div class="ln" id="v_s2"></div></div>
       </div>
-      <div class="address" style="grid-column:1/-1;position:static;margin-top:1mm">গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার, আগৈলঝাড়া, বরিশাল &nbsp;|&nbsp; মোবাইল: 01730-169444</div>
+      <div class="address" style="grid-column:1/-1;position:static;margin-top:1mm">গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার, আগৈলঝাড়া, বরিশাল &nbsp;|&nbsp; মোবাইল: 01730-169444 &nbsp;|&nbsp; bismillahcomputer290@gmail.com</div>
       <div class="disc" style="grid-column:1/-1;position:static;margin-top:-.5mm">এটি বিসমিল্লাহ কম্পিউটার কর্তৃক প্রদত্ত প্রতিষ্ঠানের নিজস্ব প্রশিক্ষণ সনদ; এটি সরকারি বা কোনো বোর্ড-স্বীকৃত সনদ নয়।</div>
     </div>
   </div>
@@ -268,9 +283,12 @@ body:not(.locked) #adminGate{display:none}
     <div class="c2row"><span class="w">This certificate is awarded to</span><span class="fill" id="k_name"></span></div>
     <div class="c2row"><span class="w">Father's Name:</span><span class="fill" id="k_father"></span><span class="w">Mother's Name:</span><span class="fill" id="k_mother"></span></div>
     <div class="c2row"><span class="w">for the successful completion of</span><span class="fill" id="k_hours" style="flex:0 0 22mm"></span><span class="w">credit hours training course on</span><span class="fill" id="k_course"></span></div>
+    <div class="c2row"><span class="w">Date of Birth:</span><span class="fill" id="k_dob"></span><span class="w">Student ID:</span><span class="fill" id="k_studentId"></span></div>
     <div class="c2txt">The training was conducted by Bismillah Computer, Goila Bazar, Agailjhara, Barishal.</div>
     <div class="c2row"><span class="w">from</span><span class="fill" id="k_from"></span><span class="w">to</span><span class="fill" id="k_to"></span><span class="w">Result:</span><span class="fill" id="k_result" style="flex:0 0 38mm"></span></div>
-    <div class="c2txt" style="margin-top:3.4mm">I wish your success.</div>
+    <div class="c2row"><span class="w">Total Marks:</span><span class="fill" id="k_totalMarks"></span><span class="w">Obtained:</span><span class="fill" id="k_obtainedMarks"></span><span class="w">Percentage:</span><span class="fill" id="k_percentage"></span><span class="w">Grade:</span><span class="fill" id="k_grade"></span></div>
+    <div class="c2txt" id="k_skills" style="margin-top:2mm"></div>
+    <div class="c2txt" style="margin-top:2mm">Congratulations on your achievement. We wish you continued success.</div>
     <div class="c2bot">
       <div class="c2date">
         <div class="c2row" style="margin:0;width:80mm"><span class="w">Date:</span><span class="fill" id="k_issue"></span></div>
@@ -2659,9 +2677,15 @@ async function unlockAdmin(event){
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','examDate','from','to','issue','batch','s1','s2','s1n','s2n'];
+const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','examDate','from','to','issue','batch','dob','studentId','totalMarks','obtainedMarks','percentage','grade','skills','s1','s2','s1n','s2n'];
 
 
+function getPercentage(){
+  const total=Number($('totalMarks').value),obtained=Number($('obtainedMarks').value);
+  if($('percentage').value.trim())return $('percentage').value.trim();
+  if($('totalMarks').value!==''&&$('obtainedMarks').value!==''&&total>0&&obtained>=0&&obtained<=total)return (obtained/total*100).toFixed(2)+'%';
+  return '';
+}
 function todayBn(){const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())}
 function verifyUrl(id){
   let b=$('base').value.trim();
@@ -2674,7 +2698,9 @@ function render2(){
   T('name',$('name').value);T('father',$('father').value);T('mother',$('mother').value);T('hours',$('hours').value);
   T('course',$('course').value+($('extra').value?' + '+$('extra').value:''));
   T('from',$('from').value);T('to',$('to').value);T('result',$('result').value);T('issue',$('issue').value);
+  T('dob',$('dob').value);T('studentId',$('studentId').value);T('totalMarks',$('totalMarks').value);T('obtainedMarks',$('obtainedMarks').value);T('percentage',getPercentage());T('grade',$('grade').value);T('skills',$('skills').value);
   T('s1n',$('s1n').value);T('s1',$('s1').value);T('s2n',$('s2n').value);T('s2',$('s2').value);
+  T('skills',$('skills').value);
   const qr=qrcode(0,'M');qr.addData(verifyUrl(id));qr.make();
   $('k_qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
 }
@@ -2685,6 +2711,8 @@ function render(){
   if($('father').value)m.push('পিতা: '+$('father').value);
   if($('roll').value)m.push('রোল/রেজি.: '+$('roll').value);
   if($('examDate').value)m.push('পরীক্ষার তারিখ: '+$('examDate').value);
+  if($('dob').value)m.push('জন্মতারিখ: '+$('dob').value);
+  if($('studentId').value)m.push('শিক্ষার্থী আইডি: '+$('studentId').value);
   if($('batch').value)m.push($('batch').value);
   $('v_meta').textContent=m.join('   |   ');
   $('v_course').textContent=$('course').value;
@@ -2693,7 +2721,12 @@ function render(){
   if($('duration').value)f.push(['কোর্সের মেয়াদ',$('duration').value]);
   if($('from').value||$('to').value)f.push(['সময়কাল',($('from').value||'')+' — '+($('to').value||'')]);
   if($('result').value)f.push(['ফলাফল',$('result').value]);
+  if($('totalMarks').value)f.push(['মোট নম্বর',$('totalMarks').value]);
+  if($('obtainedMarks').value)f.push(['প্রাপ্ত নম্বর',$('obtainedMarks').value]);
+  if(getPercentage())f.push(['শতকরা',getPercentage()]);
+  if($('grade').value)f.push(['গ্রেড',$('grade').value]);
   $('v_facts').innerHTML=f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
+  $('v_skills').textContent=$('skills').value?'দক্ষতা ও অর্জন: '+$('skills').value:'';
   $('v_id').textContent=id;
   $('v_issue').textContent=$('issue').value?'ইস্যু: '+$('issue').value:'';
   const s1=$('s1').value,s2=$('s2').value;
