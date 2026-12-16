@@ -148,8 +148,9 @@ body:not(.locked) #adminGate{display:none}
   <input id="base" placeholder="https://আপনার-সাইট.netlify.app/verify.html">
   <div class="hint">QR কোড স্ক্যান করলে এই পেজে যাবে। লিংক সেভ থাকবে।</div>
 
-  <label>সনদ নম্বর</label>
-  <div class="row2"><input id="cid" readonly><button class="ghost" style="margin:0" id="newid" type="button">নতুন নম্বর</button></div>
+  <label>সনদ নম্বর (Exam Portal থেকে পাওয়া ID) *</label>
+  <input id="cid" placeholder="Exam Portal-এর Certificate ID" autocomplete="off">
+  <div class="hint">পরীক্ষায় Pass করার পর পাওয়া আসল Certificate ID এখানে বসান। এই পেজ নতুন ID তৈরি করবে না।</div>
 
   <label>শিক্ষার্থীর নাম *</label><input id="name" value="">
   <div class="row2">
@@ -186,7 +187,7 @@ body:not(.locked) #adminGate{display:none}
   <button class="ghost" id="copyrow" type="button">📋 Google Sheet-এর জন্য সারি কপি করুন</button>
   <div class="hint" id="msg"></div>
 
-  <div class="note"><b>জরুরি:</b> “Print / PDF করুন” চাপলে শিক্ষার্থীর তথ্য Google Sheet-এ স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে। চাইলে “সারি কপি করুন” বোতামটি ব্যাকআপ হিসেবে ব্যবহার করতে পারবেন।</div>
+  <div class="note"><b>জরুরি:</b> আগে Exam Portal-এ Pass করে তৈরি হওয়া Certificate ID এখানে বসান। এই পেজ আগের ডিজাইনে সনদ প্রিন্ট করবে—নতুন ID তৈরি বা আলাদা Google Sheet-এ সেভ করবে না। QR Code-এ দেওয়া Verification URL-ই থাকবে।</div>
 
   <details>
     <summary>প্রথমবার চালু করার ধাপ (সব ফ্রি)</summary>
@@ -2603,65 +2604,9 @@ const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','from','to','issue','batch','s1','s2','s1n','s2n'];
-const API_URL='https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
-let savedCertificateId=store.get('bc_saved_certificate_id','');
-let savedPayload=store.get('bc_saved_payload','');
-let savingPromise=null;
+
 
 function todayBn(){const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())}
-function newId(){
-  const y=new Date().getFullYear();
-  let n=parseInt(store.get('bc_seq','0'),10)+1;
-  store.set('bc_seq',String(n));
-  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';
-  const r=new Uint32Array(4);(window.crypto||{getRandomValues:a=>a.map(()=>Math.random()*4e9)}).getRandomValues(r);
-  for(let i=0;i<4;i++)c+=A[r[i]%A.length];
-  $('cid').value=`BC-${y}-${String(n).padStart(4,'0')}-${c}`;
-}
-async function saveCertificate(){
-  const data={
-    studentName:$('name').value.trim(),
-    fatherName:$('father').value.trim(),
-    roll:$('roll').value.trim(),
-    courseName:$('course').value.trim()+($('extra').value.trim()?' + '+$('extra').value.trim():''),
-    duration:$('duration').value.trim(),
-    issueDate:$('issue').value.trim(),
-    grade:$('result').value.trim()
-  };
-  const payloadKey=JSON.stringify(data);
-  if(savedCertificateId&&savedPayload===payloadKey){
-    $('cid').value=savedCertificateId;
-    return savedCertificateId;
-  }
-  if(savingPromise) await savingPromise;
-  if(savedCertificateId&&savedPayload===payloadKey){
-    $('cid').value=savedCertificateId;
-    return savedCertificateId;
-  }
-  savingPromise=(async()=>{
-    $('msg').textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
-    const response=await fetch(API_URL,{
-      method:'POST',
-      redirect:'follow',
-      body:JSON.stringify(data)
-    });
-    if(!response.ok) throw new Error('সার্ভার থেকে সঠিক উত্তর পাওয়া যায়নি।');
-    const result=await response.json();
-    if(!result.success||!result.certificateID){
-      throw new Error(result.message||'সনদ নম্বর পাওয়া যায়নি। Apps Script-এর POST ব্যবস্থা পরীক্ষা করুন।');
-    }
-    savedCertificateId=String(result.certificateID);
-    savedPayload=payloadKey;
-    store.set('bc_saved_certificate_id',savedCertificateId);
-    store.set('bc_saved_payload',savedPayload);
-    $('cid').value=savedCertificateId;
-    $('msg').textContent='Google Sheet-এ সফলভাবে সংরক্ষিত হয়েছে।';
-    return savedCertificateId;
-  })();
-  try{return await savingPromise;}
-  finally{savingPromise=null;}
-}
-
 function verifyUrl(id){
   let b=$('base').value.trim();
   if(!b)return 'https://example.com/verify.html?id='+encodeURIComponent(id);
@@ -2730,8 +2675,8 @@ fields.forEach(k=>{
   e.addEventListener('change',render);
 });
 $('issue').value=$('issue').value||todayBn();
-const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;else newId();
-$('newid').onclick=()=>{newId();render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।'};
+const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
+render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।'};
 $('copyrow').onclick=async()=>{
   const t=row();
   try{await navigator.clipboard.writeText(t);$('msg').textContent='কপি হয়েছে। এখন Google Sheet-এর নিচের খালি সারিতে Ctrl+V করুন।'}
@@ -2739,23 +2684,12 @@ $('copyrow').onclick=async()=>{
 };
 async function printOrDownloadCertificate(button,mode){
   if(!$('name').value.trim()){alert('আগে শিক্ষার্থীর নাম লিখুন।');return}
-  if(!$('base').value.trim()&&!confirm('ভেরিফাই পেজের লিংক দেওয়া হয়নি — QR কোড কাজ করবে না। তবুও চালিয়ে যাবেন?'))return;
+  if(!$('cid').value.trim()){alert('Exam Portal থেকে পাওয়া আসল Certificate ID বসান।');$('cid').focus();return}
+  if(!$('base').value.trim()){alert('QR Code-এর জন্য Verification URL দিন।');$('base').focus();return}
   const original=button.textContent;
-  try{
-    button.disabled=true;
-    button.textContent='Google Sheet-এ সংরক্ষণ হচ্ছে…';
-    await saveCertificate();
-    render();
-    if(mode==='pdf'){
-      alert('এবার Print window-তে Destination থেকে “Save as PDF” নির্বাচন করুন। More settings-এ Headers and footers বন্ধ রাখুন, তাহলে ওয়েবসাইটের কোনো লেখা PDF-এ আসবে না।');
-    }
-    window.print();
-  }catch(error){
-    alert('সনদ Google Sheet-এ সংরক্ষণ করা যায়নি: '+(error.message||'অজানা সমস্যা'));
-  }finally{
-    button.disabled=false;
-    button.textContent=original;
-  }
+  button.disabled=true;button.textContent='সনদ প্রস্তুত হচ্ছে…';
+  try{render();if(mode==='pdf')alert('Print window-তে Destination থেকে “Save as PDF” নির্বাচন করুন। More settings-এ Headers and footers বন্ধ রাখুন।');window.print();}
+  finally{button.disabled=false;button.textContent=original;}
 }
 $('downloadPdf').onclick=()=>printOrDownloadCertificate($('downloadPdf'),'pdf');
 $('print').onclick=()=>printOrDownloadCertificate($('print'),'print');
