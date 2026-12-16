@@ -2730,7 +2730,7 @@ fields.forEach(k=>{
 });
 $('issue').value=$('issue').value||todayBn();
 const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
-render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।'};
+render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।';
 $('copyrow').onclick=async()=>{
   const t=row();
   try{await navigator.clipboard.writeText(t);$('msg').textContent='কপি হয়েছে। এখন Google Sheet-এর নিচের খালি সারিতে Ctrl+V করুন।'}
