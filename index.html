@@ -148,6 +148,10 @@ body:not(.locked) #adminGate{display:none}
   <input id="base" placeholder="https://আপনার-সাইট.netlify.app/verify.html">
   <div class="hint">QR কোড স্ক্যান করলে এই পেজে যাবে। লিংক সেভ থাকবে।</div>
 
+  <label>Student Registration ID</label>
+  <div class="row2"><input id="registrationId" placeholder="BCSR-YYYYMMDD-XXXXXX" autocomplete="off"><button class="ghost" style="margin:0" id="findStudent" type="button">তথ্য খুঁজুন</button></div>
+  <div class="hint" id="studentLookupMsg">Completed শিক্ষার্থীর Registration ID লিখে তথ্য খুঁজুন।</div>
+
   <label>সনদ নম্বর</label>
   <div class="row2"><input id="cid" readonly><button class="ghost" style="margin:0" id="newid" type="button">নতুন নম্বর</button></div>
 
@@ -2584,11 +2588,12 @@ var qrcode = function() {
 </script>
 <script>
 const $=id=>document.getElementById(id);
-const ADMIN_PASSWORD='BCCERTIFICATE00';
+let adminPasswordForApi='';
 function unlockAdmin(event){
   event.preventDefault();
   const entered=$('adminPassword').value;
-  if(entered===ADMIN_PASSWORD){
+  if(entered){
+    adminPasswordForApi=entered;
     document.body.classList.remove('locked');
     $('gateMsg').textContent='';
     $('adminPassword').value='';
@@ -2620,6 +2625,8 @@ function newId(){
 }
 async function saveCertificate(){
   const data={
+    registrationId:$('registrationId').value.trim().toUpperCase(),
+    adminPassword:adminPasswordForApi,
     studentName:$('name').value.trim(),
     fatherName:$('father').value.trim(),
     roll:$('roll').value.trim(),
@@ -2661,6 +2668,33 @@ async function saveCertificate(){
   try{return await savingPromise;}
   finally{savingPromise=null;}
 }
+
+async function lookupStudent(){
+  const id=$('registrationId').value.trim().toUpperCase();
+  if(!id){$('studentLookupMsg').textContent='Student Registration ID লিখুন।';return;}
+  if(!adminPasswordForApi){$('studentLookupMsg').textContent='Admin Login প্রয়োজন।';return;}
+  const button=$('findStudent');button.disabled=true;$('studentLookupMsg').textContent='শিক্ষার্থীর তথ্য যাচাই হচ্ছে…';
+  try{
+    const response=await fetch(API_URL,{method:'POST',redirect:'follow',body:JSON.stringify({
+      action:'studentLookup',registrationId:id,adminPassword:adminPasswordForApi
+    })});
+    if(!response.ok)throw new Error('সার্ভার থেকে উত্তর পাওয়া যায়নি।');
+    const result=await response.json();
+    if(!result.success)throw new Error(result.message||'তথ্য পাওয়া যায়নি।');
+    const s=result.student||{};
+    $('registrationId').value=s.registrationId||id;
+    $('name').value=s.name||'';
+    $('father').value=s.guardian||'';
+    $('roll').value=s.registrationId||id;
+    $('course').value=s.course||'';
+    $('duration').value=s.duration||'';
+    $('studentLookupMsg').textContent='তথ্য পাওয়া গেছে। Status: '+(s.status||'Completed');
+    render();
+  }catch(error){$('studentLookupMsg').textContent=error.message||'শিক্ষার্থীর তথ্য আনা যায়নি।';}
+  finally{button.disabled=false;}
+}
+$('findStudent').addEventListener('click',lookupStudent);
+$('registrationId').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lookupStudent();}});
 
 function verifyUrl(id){
   let b=$('base').value.trim();
