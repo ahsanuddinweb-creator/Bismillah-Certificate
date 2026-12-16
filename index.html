@@ -2592,19 +2592,27 @@ const ADMIN_PASSWORD='BCCERTIFICATE00';
 const EXAM_ADMIN_API='https://script.google.com/macros/s/AKfycbwbP4tbcZJkVKa6CfDLyIPDww4PbPHnDpBhH9ZpYmcK659J32O_kkHmo4zxd7sW2mYw/exec';
 const ADMIN_TOKEN_KEY='bc_exam_admin_session_v2';
 async function examAdminApi(action,data={}){
-  const response=await fetch(EXAM_ADMIN_API,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action,...data})
-  });
-  if(!response.ok)throw new Error('Exam Portal সার্ভারে সংযোগ করা যায়নি।');
-  return response.json();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),12000);
+  try{
+    const response=await fetch(EXAM_ADMIN_API,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action,...data}),
+      signal:controller.signal
+    });
+    if(!response.ok)throw new Error('Exam Portal সার্ভারে সংযোগ করা যায়নি।');
+    return await response.json();
+  }catch(error){
+    if(error.name==='AbortError')throw new Error('১২ সেকেন্ডেও Exam Portal থেকে উত্তর আসেনি। Apps Script Web App নতুন করে Deploy করতে হবে।');
+    throw new Error('Exam Portal-এ সংযোগ হয়নি। ইন্টারনেট ও Apps Script Web App Deploy পরীক্ষা করুন।');
+  }finally{clearTimeout(timer);}
 }
 async function validateSavedAdminToken(){
   const token=localStorage.getItem(ADMIN_TOKEN_KEY)||'';
   if(!token)return false;
   try{
-    const result=await examAdminApi('manualAdminStudents',{adminToken:token});
+    const result=await examAdminApi('adminCheck',{adminToken:token});
     if(result&&result.success)return true;
   }catch(error){}
   localStorage.removeItem(ADMIN_TOKEN_KEY);
