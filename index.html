@@ -85,18 +85,18 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
  repeating-linear-gradient(90deg,transparent 0 2.8mm,rgba(181,138,99,.12) 2.8mm 3mm)}
 .cert2 .f4{position:absolute;inset:13mm;background:#fff;border:.35mm solid #b58a63}
 .c2in{position:absolute;inset:17mm 22mm 17mm;display:flex;flex-direction:column}
-.c2top{position:relative;text-align:center;min-height:42mm;padding:0 58mm 0 4mm}
-.c2top .logo{position:absolute;left:1mm;top:2mm;width:18mm;height:18mm;font-size:6.8mm;background:#344b64;border:.7mm solid #b58a63;box-shadow:0 0 0 1mm #fff,0 0 0 1.3mm #344b64}
-.c2org{font-family:"Playfair Display",Georgia,serif;font-size:8.2mm;font-weight:700;color:#45484b;letter-spacing:.15mm;line-height:1.08;margin-top:1mm}
-.c2org2{font-size:4.2mm;color:#a85d5d;font-weight:700;margin-top:1.4mm}
-.c2addr{font-size:2.7mm;color:#52606a;margin-top:1.3mm;line-height:1.4}
-.c2box{position:absolute;right:0;top:7mm;border:.35mm solid #333;padding:2.1mm 3mm;font-size:3.2mm;line-height:1.65;text-align:left;background:#fff;min-width:54mm}
+.c2top{position:relative;text-align:center;min-height:57mm;padding:0 58mm 0 4mm}
+.c2top .logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:29mm;height:23mm;object-fit:contain;display:block;background:transparent;border:0;box-shadow:none}
+.c2org{font-family:"Playfair Display",Georgia,serif;font-size:9.2mm;font-weight:800;color:#263b50;letter-spacing:.2mm;line-height:1.08;margin-top:24mm}
+.c2org2{font-size:5mm;color:#087e9b;font-weight:800;margin-top:1.8mm}
+.c2addr{font-size:3.3mm;color:#344454;font-weight:600;margin-top:1.5mm;line-height:1.4}
+.c2box{position:absolute;right:0;top:19mm;border:.4mm solid #344b64;padding:2.2mm 3mm;font-size:3.6mm;font-weight:600;line-height:1.7;text-align:left;background:#fff;min-width:54mm}
 .c2box b{font-weight:700}
-.c2title{text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:10.5mm;color:#a85d5d;margin:1mm 0 11mm;letter-spacing:.15mm;line-height:1.1}
-.c2row{display:flex;align-items:flex-end;gap:1.6mm;font-size:3.7mm;line-height:1.2;margin-top:2.5mm;min-width:0}
-.c2row .fill{flex:1;min-width:12mm;border-bottom:.35mm dotted #333;text-align:center;font-weight:500;color:#252a30;font-size:4.2mm;min-height:5.8mm;padding:0 1.4mm .4mm;overflow-wrap:anywhere}
+.c2title{text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:10.5mm;color:#a85d5d;margin:1mm 0 8mm;letter-spacing:.15mm;line-height:1.1}.c2title span{display:block;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif;font-size:6.2mm;color:#344b64;margin-top:1.5mm}
+.c2row{display:flex;align-items:flex-end;gap:1.6mm;font-size:4.1mm;font-weight:600;line-height:1.25;margin-top:2.8mm;min-width:0}
+.c2row .fill{flex:1;min-width:12mm;border-bottom:.4mm dotted #333;text-align:center;font-weight:600;color:#252a30;font-size:4.7mm;min-height:6.2mm;padding:0 1.4mm .4mm;overflow-wrap:anywhere}
 .c2row .w{white-space:nowrap}
-.c2txt{font-size:3.6mm;margin-top:3mm;line-height:1.45;color:#303840}
+.c2txt{font-size:4mm;font-weight:500;margin-top:3mm;line-height:1.5;color:#303840}
 .c2bot{position:absolute;left:0;right:0;bottom:0}
 .c2date{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6mm}
 .c2qr{display:flex;gap:2mm;align-items:flex-end;text-align:left}
@@ -233,7 +233,7 @@ body:not(.locked) #adminGate{display:none}
   <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
   <div class="inner">
     <div class="org">
-      <div class="logo">BC</div>
+      <img class="logo" src="assets/bismillah-computer-logo.svg" alt="Bismillah Computer logo">
       <div style="text-align:left">
         <div class="orgname">BISMILLAH COMPUTER</div>
         <div class="orgsub">COMPUTER TRAINING &amp; DIGITAL SKILLS ACADEMY</div>
@@ -285,7 +285,7 @@ body:not(.locked) #adminGate{display:none}
       <div class="c2addr">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal &nbsp;|&nbsp; 01730-169444 &nbsp;|&nbsp; bismillahcomputer290@gmail.com</div>
       <div class="c2box"><div><b>Session :</b> <span id="k_session"></span></div><div><b>Batch Name :</b> <span id="k_batch"></span></div><div><b>Serial No. :</b> <span id="k_id"></span></div></div>
     </div>
-    <div class="c2title">CERTIFICATE OF COMPLETION</div>
+    <div class="c2title">CERTIFICATE OF COMPLETION <span>সনদপত্র</span></div>
     <div class="c2row"><span class="w">This certificate is awarded to</span><span class="fill" id="k_name"></span></div>
     <div class="c2row"><span class="w">Father's Name:</span><span class="fill" id="k_father"></span><span class="w">Mother's Name:</span><span class="fill" id="k_mother"></span></div>
     <div class="c2row"><span class="w">for the successful completion of</span><span class="fill" id="k_hours" style="flex:0 0 22mm"></span><span class="w">credit hours training course on</span><span class="fill" id="k_course"></span></div>
