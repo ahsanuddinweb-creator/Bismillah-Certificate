@@ -47,7 +47,7 @@ button:disabled{opacity:.6;cursor:wait;transform:none}
 dl{margin:0;display:grid;grid-template-columns:140px 1fr;gap:12px 14px;font-size:14px}
 dt{color:var(--mut)}dd{margin:0;font-weight:700;word-break:break-word}
 .name{font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;font-size:25px;margin:0 0 17px;color:var(--deep)}
-.warn{font-size:12.5px;color:var(--mut);margin-top:18px;line-height:1.8;padding:12px 14px;background:#f5f9f8;border-radius:12px;white-space:pre-line}
+.warn{font-size:12.5px;color:var(--mut);margin-top:18px;line-height:1.8;padding:12px 14px;background:#f5f9f8;border-radius:12px}
 .help-card{text-align:center;background:linear-gradient(135deg,#e8f7f3,#f8fcfb);border:1px solid #d7ebe6}
 .help-card h3{margin:0 0 6px;font-size:17px}.help-card p{margin:0;color:var(--mut);font-size:13px;line-height:1.7}
 .site-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:15px;padding:11px 17px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-size:13px;font-weight:700;transition:.2s}
@@ -159,7 +159,7 @@ footer{padding-top:22px}
 
 <script>
 /* Google Apps Script Web App URL */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwbP4tbcZJkVKa6CfDLyIPDww4PbPHnDpBhH9ZpYmcK659J32O_kkHmo4zxd7sW2mYw/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbx_jbM0sc9KUVivV9WpK46vrbc8zD_FRgpoM01TVvcsxK2EwqN_cfvlYblcQH61omgbyA/exec';
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
@@ -244,7 +244,7 @@ async function check(id) {
         status: c.status
       });
     } else {
-      renderMessage('bad', 'দুঃখিত, সনদটি পাওয়া যায়নি', 'আপনার প্রদত্ত Certificate ID দিয়ে আমাদের অফিসিয়াল রেকর্ডে কোনো সনদ খুঁজে পাওয়া যায়নি।\n\nঅনুগ্রহ করে নিশ্চিত হোন:\n• ID টি সঠিকভাবে লিখেছেন (অক্ষর, সংখ্যা ও হাইফেন সহ)\n• সনদে ছাপানো ID-র সাথে হুবহু মিলিয়ে দেখেছেন\n\nসমস্যা থাকলে আমাদের সাথে যোগাযোগ করুন: 01902468226, 01730169444');
+      renderMessage('bad', 'সনদটি পাওয়া যায়নি', 'সনদ নম্বরটি ঠিক আছে কি না পরীক্ষা করুন। প্রয়োজনে Bismillah Computer-এ যোগাযোগ করুন: 01730-169444');
     }
   } catch (error) {
     renderMessage('bad', 'যাচাই করা যাচ্ছে না', 'ইন্টারনেট সংযোগ পরীক্ষা করে কিছুক্ষণ পর আবার চেষ্টা করুন। প্রয়োজনে 01730-169444 নম্বরে যোগাযোগ করুন।');
