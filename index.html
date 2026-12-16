@@ -2644,7 +2644,7 @@ async function validateSavedAdminToken(){
   localStorage.removeItem(ADMIN_TOKEN_KEY);
   return false;
 }
-async function unlockAdmin(event){
+async async function unlockAdmin(event){
   event.preventDefault();
   const entered=$('adminPassword').value;
   if(entered!==ADMIN_PASSWORD){
