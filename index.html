@@ -40,7 +40,7 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 .corner{position:absolute;width:15mm;height:15mm;border:.5mm solid var(--gold);background:#fffdf8}
 .corner::after{content:"";position:absolute;inset:2.4mm;background:var(--teal)}
 .c1{left:5.6mm;top:5.6mm}.c2{right:5.6mm;top:5.6mm}.c3{left:5.6mm;bottom:5.6mm}.c4{right:5.6mm;bottom:5.6mm}
-.inner{position:absolute;inset:19mm 26mm 17mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.inner{position:absolute;inset:17mm 26mm 43mm;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;gap:0}
 .org{display:flex;align-items:center;gap:5mm;margin-top:1mm}
 .logo{width:16mm;height:16mm;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;
   font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:6.2mm;border:.7mm solid var(--gold);box-shadow:0 0 0 1mm #fffdf8,0 0 0 1.35mm var(--teal)}
@@ -52,17 +52,18 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 .orn i{display:block;width:34mm;height:.3mm;background:var(--gold)}
 .orn b{width:2mm;height:2mm;background:var(--gold);transform:rotate(45deg)}
 .certify{font-size:3.7mm;color:#475569;margin-top:1.5mm}
-.name{font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;font-weight:600;font-size:11.5mm;color:var(--dark);
+.name{font-family:"Playfair Display","Noto Sans Bengali",Georgia,serif;font-weight:600;font-size:9.5mm;color:var(--dark);
   border-bottom:.35mm solid var(--gold);padding:0 12mm 1.2mm;margin-top:2mm;min-width:120mm;line-height:1.25}
 .meta{font-size:3.7mm;color:#475569;margin-top:2mm}
-.body{font-size:4mm;line-height:1.75;margin-top:2.6mm;max-width:215mm;color:#243041}
-.course{font-family:"Playfair Display",Georgia,serif;font-size:6.6mm;font-weight:700;color:var(--teal);margin:1.8mm 0 .6mm}
-.addl{font-size:3.7mm;color:var(--dark);font-weight:500}
-.facts{display:flex;gap:9mm;margin-top:3mm;font-size:3.6mm;color:#334155}
+.body{font-size:3.5mm;line-height:1.5;margin-top:1.7mm;max-width:215mm;color:#243041}
+.course{font-family:"Playfair Display",Georgia,serif;font-size:5.4mm;font-weight:700;color:var(--teal);margin:1.2mm 0 .4mm;line-height:1.2;max-width:215mm;overflow-wrap:anywhere}
+.addl{font-size:3.1mm;color:var(--dark);font-weight:500;line-height:1.35;max-width:215mm;overflow-wrap:anywhere;margin-top:.7mm}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;column-gap:7mm;row-gap:1.2mm;margin-top:2mm;font-size:3.2mm;color:#334155;max-width:215mm;line-height:1.3}
 .facts div span{display:block;font-size:2.8mm;letter-spacing:.4mm;color:var(--gold);font-weight:700;text-transform:uppercase}
 .facts div b{font-weight:700;color:var(--dark)}
-.foot{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:62mm 1fr 62mm;align-items:end;gap:6mm}
+.foot{position:absolute;left:0;right:0;bottom:-40mm;display:grid;grid-template-columns:62mm 1fr 62mm;align-items:end;gap:6mm}
 .qr{display:flex;align-items:flex-end;gap:2.5mm;text-align:left}
+.foot>.qr{grid-column:3;justify-self:end;flex-direction:row-reverse;text-align:right}
 .qr .box{width:26mm;height:26mm;background:#fff;padding:1.4mm;border:.3mm solid #c9d6d3}
 .qr .box svg{width:100%;height:100%;display:block}
 .qr .txt{font-size:2.5mm;line-height:1.45;color:#475569}
@@ -75,36 +76,42 @@ details ol{padding-left:18px;line-height:1.7;margin:8px 0}
 .address{position:absolute;left:0;right:0;bottom:-3mm;text-align:center;font-size:2.55mm;color:#64748b}
 .disc{position:absolute;left:0;right:0;bottom:-7.2mm;text-align:center;font-size:2.2mm;color:#94a3b8}
 
-/* ===== classic design ===== */
-.cert2{width:297mm;height:210mm;background:#fffdf8;position:relative;overflow:hidden;font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif;color:#1f2937;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-.cert2 .f1{position:absolute;inset:6mm;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2712%27%20height%3D%2712%27%3E%3Crect%20width%3D%2712%27%20height%3D%2712%27%20fill%3D%27%23134E4A%27%2F%3E%3Cpath%20d%3D%27M0%200L6%206L0%2012Z%27%20fill%3D%27%23E7C768%27%2F%3E%3Cpath%20d%3D%27M12%200L6%206L12%2012Z%27%20fill%3D%27%230F766E%27%2F%3E%3Crect%20x%3D%270%27%20y%3D%275%27%20width%3D%2712%27%20height%3D%272%27%20fill%3D%27%23fffdf8%27%20opacity%3D%27.25%27%2F%3E%3C%2Fsvg%3E");background-size:4.5mm 4.5mm}
-.cert2 .f2{position:absolute;inset:10.5mm;background:#fffdf8}
-.cert2 .f3{position:absolute;inset:11.6mm;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2722%27%20height%3D%2722%27%3E%3Crect%20width%3D%2722%27%20height%3D%2722%27%20fill%3D%27%23fffaf0%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23B8892B%27%20stroke-width%3D%27.9%27%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%275%27%2F%3E%3Cpath%20d%3D%27M11%201L21%2011L11%2021L1%2011Z%27%2F%3E%3Ccircle%20cx%3D%2711%27%20cy%3D%2711%27%20r%3D%271.6%27%20fill%3D%27%230F766E%27%20stroke%3D%27none%27%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%27%230F766E%27%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%270%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%270%27%20cy%3D%2722%27%20r%3D%272%27%2F%3E%3Ccircle%20cx%3D%2722%27%20cy%3D%2722%27%20r%3D%272%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:6mm 6mm}
-.cert2 .f4{position:absolute;inset:17.6mm;background:#fffdf8;border:.3mm solid #0F766E}
-.c2in{position:absolute;inset:21mm 24mm 20mm;display:flex;flex-direction:column}
-.c2top{position:relative;text-align:center;margin-top:1mm}
-.c2top .logo{margin:0 auto 2.4mm;width:17mm;height:17mm;font-size:6.6mm}
-.c2org{font-family:"Playfair Display",Georgia,serif;font-size:10mm;font-weight:700;color:#3b4350;letter-spacing:.3mm;line-height:1.1}
-.c2org2{font-size:4.6mm;color:#0F766E;font-weight:700;margin-top:1mm}
-.c2addr{font-size:3mm;color:#64748b;margin-top:.8mm}
-.c2box{position:absolute;right:0;top:4mm;border:.35mm solid #222;padding:2.6mm 3.6mm;font-size:3.4mm;line-height:1.55;text-align:left;background:#fffdf8}
-.c2box b{font-weight:600}
-.c2title{text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:10.5mm;color:#0F766E;margin:4mm 0 3mm;letter-spacing:.3mm}
-.c2row{display:flex;align-items:flex-end;gap:2mm;font-size:4.2mm;line-height:1.2;margin-top:3.6mm}
-.c2row .fill{flex:1;border-bottom:.35mm dotted #333;text-align:center;font-weight:600;color:#134E4A;font-size:4.7mm;min-height:6mm;padding:0 2mm}
+/* ===== classic design: formal completion certificate ===== */
+.cert2{width:297mm;height:210mm;background:#fff;position:relative;overflow:hidden;font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif;color:#20242b;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.cert2 .f1{position:absolute;inset:2.5mm;border:1.1mm solid #34444a;background:repeating-linear-gradient(90deg,#34444a 0 1.1mm,#d5b68d 1.1mm 1.7mm,#fff 1.7mm 2.3mm)}
+.cert2 .f2{position:absolute;inset:6mm;background:#fff}
+.cert2 .f3{position:absolute;inset:8mm;border:1.1mm solid #b58a63;background:
+ repeating-linear-gradient(0deg,transparent 0 2.8mm,rgba(181,138,99,.12) 2.8mm 3mm),
+ repeating-linear-gradient(90deg,transparent 0 2.8mm,rgba(181,138,99,.12) 2.8mm 3mm)}
+.cert2 .f4{position:absolute;inset:13mm;background:#fff;border:.35mm solid #b58a63}
+.c2in{position:absolute;inset:17mm 22mm 17mm;display:flex;flex-direction:column}
+.c2top{position:relative;text-align:center;min-height:57mm;padding:0 58mm 0 4mm}
+.c2top .logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:29mm;height:23mm;object-fit:contain;display:block;background:transparent;border:0;box-shadow:none}
+.c2org{font-family:"Playfair Display",Georgia,serif;font-size:9.2mm;font-weight:800;color:#263b50;letter-spacing:.2mm;line-height:1.08;margin-top:24mm}
+.c2org2{font-size:5mm;color:#087e9b;font-weight:800;margin-top:1.8mm}
+.c2addr{font-size:3.3mm;color:#344454;font-weight:600;margin-top:1.5mm;line-height:1.4}
+.c2box{position:absolute;right:0;top:19mm;border:.4mm solid #344b64;padding:2.2mm 3mm;font-size:3.6mm;font-weight:600;line-height:1.7;text-align:left;background:#fff;min-width:54mm}
+.c2box b{font-weight:700}
+.c2title{text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:10.5mm;color:#a85d5d;margin:1mm 0 8mm;letter-spacing:.15mm;line-height:1.1}.c2title span{display:block;font-family:"Noto Sans Bengali","Nirmala UI",sans-serif;font-size:6.2mm;color:#344b64;margin-top:1.5mm}
+.c2row{display:flex;align-items:flex-end;gap:1.6mm;font-size:4.1mm;font-weight:600;line-height:1.25;margin-top:2.8mm;min-width:0}
+.c2row .fill{flex:1;min-width:12mm;border-bottom:.4mm dotted #333;text-align:center;font-weight:600;color:#252a30;font-size:4.7mm;min-height:6.2mm;padding:0 1.4mm .4mm;overflow-wrap:anywhere}
 .c2row .w{white-space:nowrap}
-.c2txt{font-size:4.2mm;margin-top:3.6mm}
+.c2txt{font-size:4mm;font-weight:500;margin-top:3mm;line-height:1.5;color:#303840}
 .c2bot{position:absolute;left:0;right:0;bottom:0}
-.c2date{display:flex;justify-content:space-between;align-items:flex-end}
-.c2qr{display:flex;gap:2.4mm;align-items:flex-end;text-align:left}
-.c2qr .box{width:23mm;height:23mm;background:#fff;padding:1.3mm;border:.3mm solid #c9d6d3}
+.c2date{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6mm}
+.c2qr{display:flex;gap:2mm;align-items:flex-end;text-align:left}
+.c2qr .box{width:19mm;height:19mm;background:#fff;padding:1mm;border:.3mm solid #c9d6d3}
 .c2qr .box svg{width:100%;height:100%;display:block}
-.c2qr .txt{font-size:2.6mm;line-height:1.45;color:#475569}
-.c2qr .txt b{display:block;font-size:3mm;color:#134E4A}
-.c2sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:20mm;margin-top:3mm;text-align:center}
-.c2sigs .ln{border-top:.35mm solid #222;padding-top:1mm;font-weight:700;font-size:3.9mm;min-height:8mm}
-.c2sigs .ln small{display:block;font-weight:400;font-size:3mm;color:#475569}
-.c2disc{text-align:center;font-size:2.3mm;color:#94a3b8;margin-top:2.4mm}
+.c2qr .txt{font-size:2.5mm;line-height:1.4;color:#475569}
+.c2qr .txt b{display:block;font-size:2.8mm;color:#344b64}
+.c2sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:17mm;margin-top:1mm;text-align:center;align-items:end}
+.c2sigs .ln{border-top:.35mm solid #333;padding-top:1.1mm;font-weight:700;font-size:3.4mm;min-height:7mm;color:#343b42}
+.c2sigs .ln small{display:block;font-weight:400;font-size:2.7mm;color:#59636b}
+.c2sigs .seal{width:24mm;height:24mm;border:.7mm double #167e9a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-self:center;color:#167e9a;transform:rotate(-8deg);outline:.3mm solid #167e9a;outline-offset:-2mm}
+.c2sigs .seal span{font-family:Georgia,serif;font-weight:700;font-size:2.7mm;letter-spacing:.2mm}
+.c2sigs .seal b{font-size:2.2mm;letter-spacing:.1mm}
+.c2sigs .seal small{font-size:1.9mm;letter-spacing:.4mm}
+.c2disc{text-align:center;font-size:2.1mm;color:#747d83;margin-top:2mm}
 @media(max-width:1100px){.app{grid-template-columns:1fr}.panel{position:static;max-height:none}}
 @page{size:A4 landscape;margin:0}
 @media print{
@@ -173,9 +180,23 @@ body:not(.locked) #adminGate{display:none}
     <div><label>শেষের তারিখ</label><input id="to" placeholder="৩১/০৩/২০২৭"></div>
   </div>
   <div class="row2">
-    <div><label>ইস্যুর তারিখ</label><input id="issue"></div>
-    <div><label>ব্যাচ</label><input id="batch" placeholder="ব্যাচ-০১"></div>
+    <div><label>জন্মতারিখ (ঐচ্ছিক)</label><input id="dob" placeholder="দিন/মাস/বছর"></div>
+    <div><label>শিক্ষার্থী আইডি (ঐচ্ছিক)</label><input id="studentId" placeholder="Student ID"></div>
   </div>
+  <div class="row2">
+    <div><label>মোট নম্বর</label><input id="totalMarks" type="number" min="0" placeholder="যেমন ১০০"></div>
+    <div><label>প্রাপ্ত নম্বর</label><input id="obtainedMarks" type="number" min="0" placeholder="যেমন ৮৫"></div>
+  </div>
+  <div class="row2">
+    <div><label>শতকরা (খালি রাখলে হিসাব হবে)</label><input id="percentage" placeholder="যেমন ৮৫%"></div>
+    <div><label>গ্রেড</label><input id="grade" placeholder="যেমন A+"></div>
+  </div>
+  <label>দক্ষতা / অর্জনের বিবরণ (ঐচ্ছিক)</label><textarea id="skills" rows="2" placeholder="যেমন: বাংলা ও ইংরেজি টাইপিং, MS Word, Excel, PowerPoint, Internet ব্যবহার"></textarea>
+  <div class="row2">
+    <div><label>পরীক্ষার তারিখ</label><input id="examDate" placeholder="১৬/১২/২০২৬"></div>
+    <div><label>ইস্যুর তারিখ</label><input id="issue"></div>
+  </div>
+  <label>ব্যাচ</label><input id="batch" placeholder="ব্যাচ-০১">
   <div class="row2">
     <div><label>বাঁ স্বাক্ষর (পদবি)</label><input id="s1" value="প্রশিক্ষক"></div>
     <div><label>ডান স্বাক্ষর (পদবি)</label><input id="s2" value="পরিচালক"></div>
@@ -212,7 +233,7 @@ body:not(.locked) #adminGate{display:none}
   <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
   <div class="inner">
     <div class="org">
-      <div class="logo">BC</div>
+      <img class="logo" src="assets/bismillah-computer-logo.svg" alt="Bismillah Computer logo">
       <div style="text-align:left">
         <div class="orgname">BISMILLAH COMPUTER</div>
         <div class="orgsub">COMPUTER TRAINING &amp; DIGITAL SKILLS ACADEMY</div>
@@ -227,6 +248,8 @@ body:not(.locked) #adminGate{display:none}
     <div class="course" id="v_course"></div>
     <div class="addl" id="v_extra"></div>
     <div class="facts" id="v_facts"></div>
+    <div class="addl" id="v_skills"></div>
+    <div class="body" style="font-size:3.2mm;margin-top:1.2mm">অভিনন্দন! আপনার অর্জিত জ্ঞান ও দক্ষতা ভবিষ্যৎ পথচলায় সহায়ক হোক। &nbsp;|&nbsp; Congratulations on your achievement.</div>
 
     <div class="foot">
       <div class="qr">
@@ -246,7 +269,7 @@ body:not(.locked) #adminGate{display:none}
         <div class="sig"><div class="sp"></div><div class="ln" id="v_s1"></div></div>
         <div class="sig"><div class="sp"></div><div class="ln" id="v_s2"></div></div>
       </div>
-      <div class="address" style="grid-column:1/-1;position:static;margin-top:1mm">গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার, আগৈলঝাড়া, বরিশাল &nbsp;|&nbsp; মোবাইল: 01730-169444</div>
+      <div class="address" style="grid-column:1/-1;position:static;margin-top:1mm">গৈলা স্কুল রোড, কর্মকার মার্কেট, গৈলা বাজার, আগৈলঝাড়া, বরিশাল &nbsp;|&nbsp; মোবাইল: 01730-169444 &nbsp;|&nbsp; bismillahcomputer290@gmail.com</div>
       <div class="disc" style="grid-column:1/-1;position:static;margin-top:-.5mm">এটি বিসমিল্লাহ কম্পিউটার কর্তৃক প্রদত্ত প্রতিষ্ঠানের নিজস্ব প্রশিক্ষণ সনদ; এটি সরকারি বা কোনো বোর্ড-স্বীকৃত সনদ নয়।</div>
     </div>
   </div>
@@ -259,25 +282,28 @@ body:not(.locked) #adminGate{display:none}
       <div class="logo">BC</div>
       <div class="c2org">Bismillah Computer</div>
       <div class="c2org2">Computer Training &amp; Digital Skills Academy</div>
-      <div class="c2addr">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal &nbsp;|&nbsp; 01730-169444</div>
+      <div class="c2addr">Goila School Road, Karmakar Market, Goila Bazar, Agailjhara, Barishal &nbsp;|&nbsp; 01730-169444 &nbsp;|&nbsp; bismillahcomputer290@gmail.com</div>
       <div class="c2box"><div><b>Session :</b> <span id="k_session"></span></div><div><b>Batch Name :</b> <span id="k_batch"></span></div><div><b>Serial No. :</b> <span id="k_id"></span></div></div>
     </div>
-    <div class="c2title">CERTIFICATE OF COMPLETION</div>
+    <div class="c2title">CERTIFICATE OF COMPLETION <span>সনদপত্র</span></div>
     <div class="c2row"><span class="w">This certificate is awarded to</span><span class="fill" id="k_name"></span></div>
     <div class="c2row"><span class="w">Father's Name:</span><span class="fill" id="k_father"></span><span class="w">Mother's Name:</span><span class="fill" id="k_mother"></span></div>
     <div class="c2row"><span class="w">for the successful completion of</span><span class="fill" id="k_hours" style="flex:0 0 22mm"></span><span class="w">credit hours training course on</span><span class="fill" id="k_course"></span></div>
+    <div class="c2row"><span class="w">Date of Birth:</span><span class="fill" id="k_dob"></span><span class="w">Student ID:</span><span class="fill" id="k_studentId"></span></div>
     <div class="c2txt">The training was conducted by Bismillah Computer, Goila Bazar, Agailjhara, Barishal.</div>
     <div class="c2row"><span class="w">from</span><span class="fill" id="k_from"></span><span class="w">to</span><span class="fill" id="k_to"></span><span class="w">Result:</span><span class="fill" id="k_result" style="flex:0 0 38mm"></span></div>
-    <div class="c2txt" style="margin-top:3.4mm">I wish your success.</div>
+    <div class="c2row"><span class="w">Total Marks:</span><span class="fill" id="k_totalMarks"></span><span class="w">Obtained:</span><span class="fill" id="k_obtainedMarks"></span><span class="w">Percentage:</span><span class="fill" id="k_percentage"></span><span class="w">Grade:</span><span class="fill" id="k_grade"></span></div>
+    <div class="c2txt" id="k_skills" style="margin-top:2mm"></div>
+    <div class="c2txt" style="margin-top:2mm">Congratulations on your achievement. We wish you continued success.</div>
     <div class="c2bot">
       <div class="c2date">
         <div class="c2row" style="margin:0;width:80mm"><span class="w">Date:</span><span class="fill" id="k_issue"></span></div>
         <div class="c2qr"><div class="txt" style="text-align:right"><b id="k_id2"></b>Scan to verify<br>this certificate</div><div class="box" id="k_qr"></div></div>
       </div>
       <div class="c2sigs">
-        <div><div style="height:9mm"></div><div class="ln">Prepared by</div></div>
-        <div><div style="height:9mm"></div><div class="ln"><span id="k_s1n"></span><small id="k_s1"></small></div></div>
-        <div><div style="height:9mm"></div><div class="ln"><span id="k_s2n"></span><small id="k_s2"></small></div></div>
+        <div><div style="height:9mm"></div><div class="ln"><span id="k_s1n"></span><small id="k_s1">প্রশিক্ষক</small></div></div>
+        <div class="seal"><span>BISMILLAH</span><b>OFFICIAL SEAL</b><small>COMPUTER</small></div>
+        <div><div style="height:9mm"></div><div class="ln"><span id="k_s2n"></span><small id="k_s2">পরিচালক</small></div></div>
       </div>
       <div class="c2disc">This is Bismillah Computer's own training certificate; it is not a government or board-recognised certificate.</div>
     </div>
@@ -2618,7 +2644,7 @@ async function validateSavedAdminToken(){
   localStorage.removeItem(ADMIN_TOKEN_KEY);
   return false;
 }
-async function unlockAdmin(event){
+async async function unlockAdmin(event){
   event.preventDefault();
   const entered=$('adminPassword').value;
   if(entered!==ADMIN_PASSWORD){
@@ -2657,9 +2683,15 @@ async function unlockAdmin(event){
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','from','to','issue','batch','s1','s2','s1n','s2n'];
+const fields=['design','mother','hours','session','base','cid','name','father','roll','course','extra','duration','result','examDate','from','to','issue','batch','dob','studentId','totalMarks','obtainedMarks','percentage','grade','skills','s1','s2','s1n','s2n'];
 
 
+function getPercentage(){
+  const total=Number($('totalMarks').value),obtained=Number($('obtainedMarks').value);
+  if($('percentage').value.trim())return $('percentage').value.trim();
+  if($('totalMarks').value!==''&&$('obtainedMarks').value!==''&&total>0&&obtained>=0&&obtained<=total)return (obtained/total*100).toFixed(2)+'%';
+  return '';
+}
 function todayBn(){const d=new Date();return bn(String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear())}
 function verifyUrl(id){
   let b=$('base').value.trim();
@@ -2672,7 +2704,9 @@ function render2(){
   T('name',$('name').value);T('father',$('father').value);T('mother',$('mother').value);T('hours',$('hours').value);
   T('course',$('course').value+($('extra').value?' + '+$('extra').value:''));
   T('from',$('from').value);T('to',$('to').value);T('result',$('result').value);T('issue',$('issue').value);
+  T('dob',$('dob').value);T('studentId',$('studentId').value);T('totalMarks',$('totalMarks').value);T('obtainedMarks',$('obtainedMarks').value);T('percentage',getPercentage());T('grade',$('grade').value);T('skills',$('skills').value);
   T('s1n',$('s1n').value);T('s1',$('s1').value);T('s2n',$('s2n').value);T('s2',$('s2').value);
+  T('skills',$('skills').value);
   const qr=qrcode(0,'M');qr.addData(verifyUrl(id));qr.make();
   $('k_qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
 }
@@ -2682,6 +2716,9 @@ function render(){
   const m=[];
   if($('father').value)m.push('পিতা: '+$('father').value);
   if($('roll').value)m.push('রোল/রেজি.: '+$('roll').value);
+  if($('examDate').value)m.push('পরীক্ষার তারিখ: '+$('examDate').value);
+  if($('dob').value)m.push('জন্মতারিখ: '+$('dob').value);
+  if($('studentId').value)m.push('শিক্ষার্থী আইডি: '+$('studentId').value);
   if($('batch').value)m.push($('batch').value);
   $('v_meta').textContent=m.join('   |   ');
   $('v_course').textContent=$('course').value;
@@ -2690,7 +2727,12 @@ function render(){
   if($('duration').value)f.push(['কোর্সের মেয়াদ',$('duration').value]);
   if($('from').value||$('to').value)f.push(['সময়কাল',($('from').value||'')+' — '+($('to').value||'')]);
   if($('result').value)f.push(['ফলাফল',$('result').value]);
+  if($('totalMarks').value)f.push(['মোট নম্বর',$('totalMarks').value]);
+  if($('obtainedMarks').value)f.push(['প্রাপ্ত নম্বর',$('obtainedMarks').value]);
+  if(getPercentage())f.push(['শতকরা',getPercentage()]);
+  if($('grade').value)f.push(['গ্রেড',$('grade').value]);
   $('v_facts').innerHTML=f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('');
+  $('v_skills').textContent=$('skills').value?'দক্ষতা ও অর্জন: '+$('skills').value:'';
   $('v_id').textContent=id;
   $('v_issue').textContent=$('issue').value?'ইস্যু: '+$('issue').value:'';
   const s1=$('s1').value,s2=$('s2').value;
@@ -2733,7 +2775,7 @@ const saved=store.get('bc_cid','');if(saved)$('cid').value=saved;
 // Exam Portal থেকে এলে আগের Certificate ID ও ফলাফলের তথ্য স্বয়ংক্রিয়ভাবে বসাও।
 const examParams=new URLSearchParams(window.location.search);
 if(examParams.get('fromExam')==='1'){
-  ['cid','name','roll','course','result'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
+  ['cid','name','father','roll','course','result','examDate','issue','dob','studentId','totalMarks','obtainedMarks','percentage','grade','skills'].forEach(k=>{const v=examParams.get(k);if(v!==null&&$(k))$(k).value=v;});
   if(!$('base').value.trim())$('base').value='https://bismillah-certificate-verify.netlify.app/verify.html';
 }
 render();$('msg').textContent='নতুন সনদ নম্বর তৈরি হয়েছে।';
